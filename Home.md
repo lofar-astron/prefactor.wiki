@@ -4,14 +4,14 @@ The documentation below is work in progress!
 The "old" documentation can be found at: <http://www.lofar.org/operations/doku.php?id=public:user_software:prefactor>
 
 ## Documentation
-1. [[Installation & Setup|documentation-installation]]
-1. [[Running a Pipeline|documentation-usage]]
-1. [[The Pipelines|documentation-pipelines]]
-  1. [[The Calibrator Pipeline|documentation-calibrator]]
-  1. [[The Target Pipeline|documentation-target]]
-  1. [[The Initial-Subtract Pipeline|documentation-initsubtract]]
-1. [[Usage Notes|documentation-notes]]
-1. [[FAQ|documentation-faq]]
+1. [[Installation & Setup|documentation:-installation]]
+1. [[Running a Pipeline|documentation:-usage]]
+1. [[The Pipelines|documentation:-pipelines]]
+  1. [[The Calibrator Pipeline|documentation:-calibrator]]
+  1. [[The Target Pipeline|documentation:-target]]
+  1. [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
+1. [[Usage Notes|documentation:-notes]]
+1. [[FAQ|documentation: faq]]
 
 
 The development related part of the wiki is here. (Right now we only have the ToDo list)
