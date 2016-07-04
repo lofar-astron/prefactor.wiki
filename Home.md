@@ -1,9 +1,20 @@
 # Welcome to the prefactor wiki!
 
-For the time being the prefactor wiki for users is on the LOFAR wiki:  
-http://www.lofar.org/operations/doku.php?id=public:user_software:prefactor
+The documentation below is work in progress!  
+The "old" documentation can be found at: <http://www.lofar.org/operations/doku.php?id=public:user_software:prefactor>
 
-The development related part of the wiki is here. (right now we only have the ToDo list)
+## Documentation
+1. [[Installation & Setup|documentation-installation]]
+1. [[Running a Pipeline|documentation-usage]]
+1. [[The Pipelines|documentation-pipelines]]
+  1. [[The Calibrator Pipeline|documentation-calibrator]]
+  1. [[The Target Pipeline|documentation-target]]
+  1. [[The Initial-Subtract Pipeline|documentation-initsubtract]]
+1. [[Usage Notes|documentation-notes]]
+1. [[FAQ|documentation-faq]]
+
+
+The development related part of the wiki is here. (Right now we only have the ToDo list)
 
 ## ToDo List:
 
