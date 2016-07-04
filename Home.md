@@ -15,7 +15,7 @@ The "old" documentation can be found at: <http://www.lofar.org/operations/doku.p
 1. [[FAQ|documentation: faq]]
 
 
-The development related part of the wiki is here. (Right now we only have the ToDo list)
+
 
 ## ToDo List:
 
