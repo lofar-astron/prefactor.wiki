@@ -36,3 +36,16 @@ In this step LoSoTo is used to fit and disentangle clock and TEC influence. The 
 `fitted_data_dTEC_caldata_transfer_1st.sm.npy`
 The _dTEC_ files contain the TEC information, and the _dclock_ files contain the clock information. _sm_ stand for smoothed. 
 
+### Amplitude filtering - ampl
+
+LoSoTo is used once again to transform the master instrument table into single values for XX and YY correlations for each subband, that will be used for calibration. Only the path to the script, _fitamps_script_, should be altered. Here two types of output are produced: *npy arrays `freqs_for_amplitude_array.npy` and `caldata_transfer_amplitude_array.npy`, and diagnostic plots `*_ampmat.pdf`, `*_ampmat_smooth.pdf`, `*_profileXX.pdf`, and `*_profileYY.pdf`, These pdf files should be inspected to ensure that no bad data is taken into account while transferring solutions to target.
+
+### Diagnostic plots - plots
+
+The data stored in the *npy files can be plotted; this step produces plots for clock and TEC for all stations vs. time (`dclock_allsols.png`  and `dtec_allsols.png`) and for amplitude for each station vs. subband. This plots also should be inspected. 
+
+### Determination of the phase offset between XX and YY - phase
+
+Last but not least, phase offsets between two polarisations have to be fitted this is once again done using LoSoTo. A script _fit_XYoffset_script_ will take care of it. It produces two *npy arrays, `freqs_for_phase_array.npy` and `caldata_transfer_phase_array.npy`. The second one should be inspected, and its content is put in `phase_xx_yy_offset.png`. This plot should be carefully expected.
+
+After inspection, additional flagging should be applied, if necessary, and the calibration pipeline should be restarted. If there was no need to reprocess the data, the *npy files can be used by target pipeline.
