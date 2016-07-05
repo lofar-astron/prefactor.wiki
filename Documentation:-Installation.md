@@ -41,7 +41,7 @@ To set up the genericpipeline for prefactor you need to customize the configurat
 1. It starts with a section `[DEFAULT]`, in there you need to edit three entries:
   1. `runtime_directory`: This is the directory where the pipeline puts logfiles, parsets, the status of successful steps etc. This can be set to a directory in your `$HOME`, but it is recommended to set this to the same
 value as the `working_directory`
-  1. `working_directory`: This is the directory where the processed data of the intermediate and final steps is put. Set this to a directory on your data disk, e.g. /data/scratch/<username>/PipelineExample
+  1. `working_directory`: This is the directory where the processed data of the intermediate and final steps is put. Set this to a directory on your data disk, e.g. `/data/scratch/<username>/PipelineExample`
   1. `recipe_directories`: This is a list of directories where the pipeline searches for recipes and plugins. There should already be an entry there, but another needs to be added so that the plugin scripts of prefactor are found. You need to add the pre-facet calibration directory to this list (so that the `plugins` directory is a subdirectory of one of the `recipe\_directories`). E.g.:  
 `recipe_directories = [%(pythonpath)s/lofarpipe/recipes,/home/<username>/software/prefactor]`
 1. There may be empty entries in the `[DEFAULT]` section of the `pipeline.cfg`. This was set during the installation of the LOFAR software and usually no need to worry.
