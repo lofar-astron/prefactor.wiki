@@ -13,18 +13,28 @@ Since version 2 this is split into two parsets: one for processing the calibrato
 
 ##### Pre-Facet-Cal.parset
 
-For those that want to run both parts together there is a parset for a pipeline that calls both parts in turn. For normal users this is deprecated.
+For those that want to run both parts together there is a parset for a pipeline that calls both parts in turn. For normal users this is deprecated because it is recommended to inspect the results of the calibrator part of the pipeline - and possibly re-run this part if needed.
 
 ##### Pre-Facet-Calibrator.parset
 
-The pipeline parset to process the calibrator is called `Pre-Facet-Calibrator.parset` and is explained in more detail in [[The Calibrator Pipeline|documentation:-calibrator]]. 
+The pipeline parset to process the calibrator is called `Pre-Facet-Calibrator.parset`. This pipeline pre-processes and calibrates the calibrator data, and then uses the gain solution to do clock-TEC separation, compute average gain amplitudes etc. The result are averaged calibration values that can be applied to the target data of the observation.  
+It is explained in more detail in [[The Calibrator Pipeline|documentation:-calibrator]]. 
 
 ##### Pre-Facet-Target.parset
 
-The pipeline parset to apply the gains to the target data and do the direction independent calibration is called `Pre-Facet-Target.parset` and is explained in more detail in [[The Target Pipeline|documentation:-target]]
-
+The pipeline parset to apply the gains to the target data and do the direction independent calibration is called `Pre-Facet-Target.parset`. In addition to the gain solutions from the calibrator it also applies ionospheric RM corrections from RMextract to the target data. It does no demixing, but flags data where strong A-Team contributions are predicted. It finishes with the direction-independent phase calibration of the data on a skymodel that has to be supplied by the user.  
+It is explained in more detail in [[The Target Pipeline|documentation:-target]]
 
 ## Initial-Subtract
 
-[[The Initial-Subtract Pipeline|documentation:-initsubtract]]
+The Initial-Subtract pipeline picks up where the Pre-Facet-Cal ends. The target data is imaged first with high resolution, the model from that is subtracted from the visibilities, and the resulting visibilities are imaged with lower resolution. The model from that is again subtracted from the visibilities, so that one ends with the residual visibilities and the merged skymodels for the full FoV. This data is then ready for processing with [[Factor|https://github.com/lofar-astron/factor]].  
+
+This pipeline currently exist in two versions:
+
+- `Initial-Subtract.parset` Which images each 2 MHz band separately
+- `Initial-Subtract-Deep.parset` (only in the [[deepimage|https://github.com/lofar-astron/prefactor/tree/deepimage]] branch) Which uses WSClean to make a combined image of all data to get deeper images but which is less computationally efficient.
+
+It is planned to make the latter more flexible so that both behaviours can be obtained just with different parameter settings.
+
+The pipeline is explained in more detail in [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
 
