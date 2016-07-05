@@ -1,6 +1,6 @@
 # Welcome to the prefactor wiki!
 
-The documentation below is work in progress!  
+The documentation below is work in progress! It will focus on version 2 of prefactor.
 The "old" documentation can be found at: <http://www.lofar.org/operations/doku.php?id=public:user_software:prefactor>
 
 ## Documentation
