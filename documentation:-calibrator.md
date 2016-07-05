@@ -4,7 +4,7 @@ The main goal of the calibrator pipeline is to prepare the instrument tables tha
 
 ### Mapfile creation - createmap_cal
 
-The first step involves creation of a list of files to be processed. Selection is based on the user-defined input parameters _cal_input_path _ and _cal_input_pattern_. Once the mapfile is created, the files included in it should not be deleted or modified, as it might cause pipeline to fail (especially if it is ran step-by-step or resumed from some point).
+The first step involves creation of a list of files to be processed. Selection is based on the user-defined input parameters _cal_input_path_ and _cal_input_pattern_. Once the mapfile is created, the files included in it should not be deleted or modified, as it might cause pipeline to fail (especially if it is ran step-by-step or resumed from some point).
 
 ### Pre-processing of the calibrator data - ndppp_prep_cal
 
@@ -24,3 +24,15 @@ BBS is used to calibrate each of the pre-processed files for the calibrator. A s
 In this step a "master" instrument table is created. There are no adjustable parameters here.
 
 ### LoSoTo import of the master instrument table - h5imp_cal
+
+As the solutions will be manipulated using LoSoTo, it is necessary to import the master instrument table to LoSoTo format. This step involves using one of the scripts that come with prefactor installation, losotoImporter.py. Its location is store under _losoto_importer_ parameter.
+
+### Clock-TEC fitting - fitclock
+
+In this step LoSoTo is used to fit and disentangle clock and TEC influence. The script that performs the fitting is referred to as _fitclock_script_. Its output consists of four files (they can be found in the working directory of the pipeline), all being *npy arrays: 
+`fitted_data_dclock_caldata_transfer_1st.npy`
+`fitted_data_dclock_caldata_transfer_1st.sm.npy`
+`fitted_data_dTEC_caldata_transfer_1st.npy`
+`fitted_data_dTEC_caldata_transfer_1st.sm.npy`
+The _dTEC_ files contain the TEC information, and the _dclock_ files contain the clock information. _sm_ stand for smoothed. 
+
