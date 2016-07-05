@@ -1,7 +1,7 @@
 # Installation and Setup
 
 **prefactor** is based on the [[genericpipeline|http://www.astron.nl/citt/genericpipeline/]].  
-It is a collection of parsets for the genericpipeline to calibrate the calibrator, transfer the instrumental calibration values to the target data, do direction-independent calibration on the target, and do an initial subtraction of a sky model from the target visibilities. It is recommended to become familiar with setting up and running a genericpipeline.
+It is a collection of parsets for the genericpipeline and the (Python-)scripts, plugins etc. that are needed to run them. It is recommended to become familiar with setting up and running a genericpipeline.
 
 ## Download 
 
@@ -9,7 +9,8 @@ The recommended way to download prefactor is to downloaded it from github with `
 
     git clone https://github.com/lofar-astron/prefactor.git
 
-This allows easy update of the code to include bugfixes or new features. It is also possible to download tar-files with the different release-versions from: <https://github.com/lofar-astron/prefactor/releases>
+This allows easy update of the code to include bugfixes or new features.  
+It is also possible to download tar-files with the different release-versions from: <https://github.com/lofar-astron/prefactor/releases>
 
 #### Directory Structure
 prefactor contains the following sub-directories:
