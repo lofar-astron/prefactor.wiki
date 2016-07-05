@@ -3,6 +3,17 @@
 **prefactor** is based on the [[genericpipeline|http://www.astron.nl/citt/genericpipeline/]].  
 It is a collection of parsets for the genericpipeline and the (Python-)scripts, plugins etc. that are needed to run them. It is recommended to become familiar with setting up and running a genericpipeline.
 
+## Software requirements:
+
+* the full "offline" LOFAR software installation version >= 2.16 
+* LoSoTo (version >=0.3;  see https://github.com/revoltek/losoto)
+* LSMTool (see https://github.com/darafferty/LSMTool)
+* Python-PP (see http://www.parallelpython.com/ or https://pypi.python.org/pypi/pp )
+* RMextract (see https://github.com/maaijke/RMextract)
+* Python matplotlib
+* WSClean (for Initial-Subtract, version >=1.11)
+* APLpy (for Initial-Subtract)
+
 ## Download 
 
 The recommended way to download prefactor is to downloaded it from github with `git clone`:
