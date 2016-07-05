@@ -33,6 +33,29 @@ prefactor contains the following sub-directories:
 
 ## Set-Up
 
-**Still Missing**
+**prefactor** consists of parsets for the genericpipeline, so most of the set-up is done with installing the LOFAR software. Most of the pathes that are not part of the general LOFAR software are set directly in the pipeline parsets.
+
+To set up the genericpipeline for prefactor you need to customize the configuration file:
+
+1. Copy $LOFARROOT/share/pipeline/pipeline.cfg to someplace in your $HOME and open it in an editor.
+1. It starts with a section `[DEFAULT]`, in there you need to edit three entries:
+  1. `runtime_directory`: This is the directory where the pipeline puts logfiles, parsets, the status of successful steps etc. This can be set to a directory in your `$HOME`, but it is recommended to set this to the same
+value as the `working_directory`
+  1. `working_directory`: This is the directory where the processed data of the intermediate and final steps is put. Set this to a directory on your data disk, e.g. /data/scratch/<username>/PipelineExample
+  1. `recipe_directories`: This is a list of directories where the pipeline searches for recipes and plugins. There should already be an entry there, but another needs to be added so that the plugin scripts of prefactor are found. You need to add the pre-facet calibration directory to this list (so that the `plugins` directory is a subdirectory of one of the `recipe\_directories`). E.g.:  
+`recipe_directories = [%(pythonpath)s/lofarpipe/recipes,/home/<username>/software/prefactor]`
+1. There may be empty entries in the `[DEFAULT]` section of the `pipeline.cfg`. This was set during the installation of the LOFAR software and usually no need to worry.
+1. In case you do not run it on a cluster, you need to tell the pipeline to start the processes on the local machine:
+  1. Search for the section [cluster], set the entry clusterdesc to:  
+     `(lofarroot)s/share/local.clusterdesc`
+  1. Add a section [remote] by adding the following lines:  
+     `[remote]`   
+     `method = local`   
+     `max_per_node = <NumCPUCores>`  
+     If there is already another section [remote], then remove that.
+1. The pipeline framework contains a number of parallel processing schemes for working on multi-node clusters. Ask you local sysadmin for advice.
+
+
+
 
 
