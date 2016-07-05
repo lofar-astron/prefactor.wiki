@@ -9,5 +9,18 @@ The first step involves creation of a list of files to be processed. Selection i
 ### Pre-processing of the calibrator data - ndppp_prep_cal
 
 In the second step, NDPPP is invoked to pre-process the data. Pre-flagging, removal of the international stations and averaging is performed. The adjustable parameters that used here are _error_tolerance _, and averaging steps in time (_avg_timestep_ ) and frequency (_avg_freqstep_).
-Additionally there are several other paramteres athat could (and sometimes should) be adjusted. _ndppp_prep_cal.control.max_per_node_  and _dppp_prep_cal.control.environment_ should be altered so the computer performing the pipeline run is not going to crash, or get swapped. The choice of the values depends on the hardware and software configuration as well as the load of the system. Default values are known to work reasonably well on CEP3; finding the best ones for other machines is a trial and error method.
-_ndppp_prep_cal.argument.flag.baseline_ is used to select baselines that should be flagged out from all of the calibrator data. The default setup features whole one antenna, CS013HBA*, which is usually bad. If any other baseline/antenna is known also to be bad, ot can be placed here.
+Additionally there are several other paramteres athat could (and sometimes should) be adjusted. 
+
+_ndppp_prep_cal.control.max_per_node_  and _dppp_prep_cal.control.environment_ are used to specify hom many instances of NDPPP should be ran at once and how many threads can be used. They should be altered so the computer performing the pipeline run is not going to crash, or get swapped. The choice of the values depends on the hardware and software configuration as well as the load of the system. Default values are known to work reasonably well on CEP3; finding the best ones for other machines is a trial and error method.
+
+_ndppp_prep_cal.argument.flag.baseline_ is used to select baselines that should be flagged out from all of the calibrator data. The default setup features whole one antenna, CS013HBA*, which is usually bad. If any other baseline/antenna is also recognised to be bad, it can be placed here.
+
+### Calibration of the calibrator data - calib_cal
+
+BBS is used to calibrate each of the pre-processed files for the calibrator. A skymodel should be specified as _calibrator_skymodel_. Other adjustable parameters include the maximal number of the bbs instances to be ran at once (_calib_cal.control.max_per_node _), and _error_tolerance_. By default, a standard parset attached to the prefactor package will be used - path to which is stored under _calib_cal_parset_. This parset performs SOLVE and CORRECT steps on the DATA column, solves for XX and YY gains and takes into account the differential Faraday Rotation. The output instrument tables are stored within the measurement sets. 
+
+### Collating the instrument tables - h5_imp_map
+
+In this step a "master" instrument table is created. There are no adjustable parameters here.
+
+### LoSoTo import of the master instrument table - h5imp_cal
