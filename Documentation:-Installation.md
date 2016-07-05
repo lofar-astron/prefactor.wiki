@@ -37,7 +37,7 @@ prefactor contains the following sub-directories:
 
 To set up the genericpipeline for prefactor you need to customize the configuration file:
 
-1. Copy $LOFARROOT/share/pipeline/pipeline.cfg to someplace in your $HOME and open it in an editor.
+1. Copy `$LOFARROOT/share/pipeline/pipeline.cfg` to someplace in your `$HOME` and open it in an editor.
 1. It starts with a section `[DEFAULT]`, in there you need to edit three entries:
   1. `runtime_directory`: This is the directory where the pipeline puts logfiles, parsets, the status of successful steps etc. This can be set to a directory in your `$HOME`, but it is recommended to set this to the same
 value as the `working_directory`
