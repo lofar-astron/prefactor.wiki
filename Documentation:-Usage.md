@@ -1,6 +1,6 @@
 Missing here: how to run a pipeline. Some general information, plus possibly an example.**prefactor** contains pipeline parsets for the two tasks needed to prepare the data for facet-calibration:
 
-**Running a pipeline on CEP3** 
+**How to run a pipeline on CEP3** 
 
 
 In order to run a pipeline on CEP3, the initialization of the LOFAR software and some basic packages is needed:
