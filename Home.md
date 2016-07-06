@@ -8,7 +8,7 @@ The "old" documentation can be found at: <http://www.lofar.org/operations/doku.p
 1. [[Running a Pipeline|documentation:-usage]]
 1. [[The Pipelines|documentation:-pipelines]]
   1. [[The Calibrator Pipeline|documentation:-calibrator]]
-    1. [[Checking the Diagnostig Plots|documentation:-diagnostic-plots]]
+    1. [[Checking the Diagnostic Plots|documentation:-diagnostic-plots]]
   1. [[The Target Pipeline|documentation:-target]]
   1. [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
 1. [[Usage Notes|documentation:-notes]]
