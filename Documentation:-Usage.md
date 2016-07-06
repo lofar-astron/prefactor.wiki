@@ -25,5 +25,5 @@ To run the pipeline on a local machine, add the section [remote] to the configur
      
      [remote]
      method = local
-     max_per_node = NumCPUCores (10 is a reasonable value)
+     max_per_node = NumCPUCores (10 is a reasonable value on CEP3)
      
