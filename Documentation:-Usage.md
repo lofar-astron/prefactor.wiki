@@ -21,4 +21,9 @@ it is necessary to specify the correct paths for runtime and working directories
      recipe_directories = [%(pythonpath)s/lofarpipe/recipes, my_prefactor_dir/prefactor-master]
      working_directory = /data/scratch/my_working_dir
 
-    
+To run the pipeline on a local machine, add the section [remote] to the configuration file:
+     
+     [remote]
+     method = local
+     max_per_node = NumCPUCores (10 is a reasonable value)
+     
