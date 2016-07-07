@@ -129,3 +129,34 @@ Now the all the instrument tables will be imported using LoSoTo, into one file. 
 #### Phase solutions plotting - plot_gsm_phases
 
 During this step diagnostic phase plots for target will be created. These plots will be generated using LoSoTo script (_plot_gsm_phases.control.executable_), with respect to the reference antenna set with _plot_gsm_phases.argument.LoSoTo.Steps.plot.Reference_. A prefix of the name of output files should be specified in _plot_gsm_phases.argument.LoSoTo.Steps.plot.Prefix_.
+
+#### Creation of a mapfile with GSM parmDB - gsmcal_parmmap - plugin-step
+
+This plugin-step will create a new mapfile, that contains information about all the parmDB files that were produced by BBS. No modifiable arguments.
+
+#### Plotting the phase-only solutions - old_plot_gsmphases
+
+Another phase-plotting step. Path to the plotting script - _old_plot_gsmphases.control.executable_ - should be specified. Maximal number of simultaneous processes is given by _old_plot_gsmphases.control.max_per_node_.
+
+#### Generation of a mapfile with all the diagnostic plots - createmap_plots - plugin-step
+
+A new mapfile that contains information on the diagnostic plots will be created. No user input is needed.
+
+#### Copy of the diagnostic plots - copy_plots
+
+All the plotfiles that were3 indicated in the mapfile will be now copied to the inspection directory. Its location is specified in _copy_plots.control.arguments_. Maximal number of simultaneous running copy processes is given by _copy_plots.control.max_per_node_.
+
+#### Creation of the results directory - mk_results_dir - plugin-step
+
+The results directory will now be created. _mk_results_dir.control.directory_ should be set.
+
+#### Generation of a mapfile with all the results - make_results_mapfile - plugin-step
+
+The last mapfile of this pipeline is now generated. Results directory (_make_results_mapfile.control.target_dir_) must be specified. 
+
+#### Relocation of the results - move_results
+
+In the final step the results (according to the mapfile) are moved to the results directory. Maximal number of copy processes is given by _move_results.control.max_per_node_. 
+
+After the final step the user can find a set of direction-independent-calibrated measurement sets in the `results_directory`. If such data are enough for the user's project, processing can be ended now.
+
