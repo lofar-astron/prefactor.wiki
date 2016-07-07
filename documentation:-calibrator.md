@@ -24,7 +24,7 @@ The second group of parameters is generally machine-dependent and theoretically 
 * `fitamps_script`  - path to the amplitude fitting script
 * `plotsols_script `- path to the npy viewing script
 * `fit_XYoffset_script` - path to the phase offset fitting script
-* `plotphases_script` - path to the pahse plotting script
+* `plotphases_script` - path to the phase plotting script
 * `losoto_executable` - path to LoSoTo
 * `num_proc_per_node `- number of processes to use per step per node
 * `num_proc_per_node_limit` - number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)
