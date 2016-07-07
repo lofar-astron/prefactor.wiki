@@ -8,15 +8,15 @@ The main goal of the calibrator pipeline is to prepare the instrument tables tha
 
 Before calibration can be started, it is necessary to alter some parameters in the parset. This pipeline uses `Pre-Facet-Calibrator.parset`; inside one can find two sections of user-modifiable parameters. The first group are observation-specific ones; most of them will have to be modified each time a new dataset is being processed. These parameters include:
 
-* `avg_timestep ` - averaging step in time
-* `avg_freqstep ` - averaging step in frequency
+* `avg_timestep ` - averaging step in time. Usually this should be set so that the data gets averaged to 4 seconds time resolution.
+* `avg_freqstep ` - averaging step in frequency. Usually this should be set so that the data gets averaged to 4 ch/SB frequency resolution.
 * `cal_input_path` - path to a place where all calibrator measurement sets are stored
-* `cal_input_pattern `- common pattern for the calibrator measurement sets
+* `cal_input_pattern` - common pattern for the calibrator measurement sets
 * `calibrator_skymodel`  - path to the skymodel for the calibrator
 * `inspection_directory` - path to the directory where all the diagnostic plots will be saved
 * `cal_values_directory` - path to a directory where the pipeline will store calibration values
-* `flag_baselines `- which baselines should be flagged?
-* `reference_station `- which station should be taken as a reference one for the phase plots?
+* `flag_baselines` - NDPPP-style pattern for baselines, which should be flagged.
+* `reference_station` - which station should be taken as a reference one for the phase plots?
 
 The second group of parameters is generally machine-dependent and theoretically does not need to be revised if another observation is to be processed. These are paths to the scripts that come as a part of the github package, maximum allowed simultaneous instances of Therefore, it is useful to alter these parameters only once and keep such parset as a template. The complete list is:
 
@@ -27,11 +27,11 @@ The second group of parameters is generally machine-dependent and theoretically 
 * `plotsols_script `- path to the npy viewing script, that comes with prefactor
 * `fit_XYoffset_script` - path to the phase offset fitting script, that comes with prefactor
 * `plotphases_script` - path to the phase plotting script, that comes with prefactor
-* `losoto_executable` - path to LoSoTo
-* `num_proc_per_node `- number of processes to use per step per node
-* `num_proc_per_node_limit` - number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)
-* `max_dppp_threads` - number of threads per process for NDPPP
-* `error_tolerance` - this should be set to True if you want the pipeline run to continue if single bands fail
+* `losoto_executable` - path to the LoSoTo program on your computer(s)
+* `num_proc_per_node `- number of processes to use per step per node, e.g. the number of cores on your computer(s)
+* `num_proc_per_node_limit` - number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (e.g. calibration). The optimal value for this depends on your disk-speed.
+* `max_dppp_threads` - number of threads per process for NDPPP. This times `num_proc_per_node_limit` should be the number of cores on your computer(s), unless you run into memory problems.
+* `error_tolerance` - Keep this set to `False` unless you really know what you are doing.
 
 After setting all these parameters, the pipeline is ready to work.
 
