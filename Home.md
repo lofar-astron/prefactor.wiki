@@ -1,6 +1,6 @@
 # Welcome to the prefactor wiki!
 
-**prefactor** consists of parsets for the [[http://www.astron.nl/citt/genericpipeline/| genericpipeline ]] that do the first calibration of LOFAR data. Originally in order to prepare said data for the Factor facet calibration (https://github.com/lofar-astron/factor), but also useful if you don't plan to run Factor.
+**prefactor** consists of parsets for the [genericpipeline](http://www.astron.nl/citt/genericpipeline) that do the first calibration of LOFAR data. Originally in order to prepare said data for the [Factor](https://github.com/lofar-astron/factor) facet calibration, but also useful if you don't plan to run Factor.
 
 It includes:
   * clock-TEC separation with transfer of clock from the calibrator to the target
