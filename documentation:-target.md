@@ -72,8 +72,29 @@ NDPPP will be used to transfer the solutions, and it need a parmDB file with the
 
 A non-modifiable step in which paths to parmDBs from the previous one are stored into one mapfile
 
- 
+### Preprocessing of the target data with NDPPP - ndppp_prep_target
 
+Similarly to the calibrator, the target also has to be preprocessed. Data are averaged according to _ndppp_prep_target.argument.avg.timestep_ and _ndppp_prep_target.argument.avg.freqstep_, baselines from _ndppp_prep_target.argument.flag1.baseline_ are flagged, and the transferred solutions are applied. _ndppp_prep_target.control.max_per_node _ and _ndppp_prep_target.argument.numthreads_ control the number of simultaneous instances of the NDPPP.
+
+### A-Team contribution prediction - ateamtarget
+
+One of the options that BBS has is the prediction of A-Team sources contribution. If it is significant, the affected data can be flagged out. The predictions are carried out according to _teamtarget.argument.parset_ and _ateamtarget.argument.catalog_. _ateamtarget.control.max_per_node_ controls the maximum number of BBS script to run at once.
+
+### A-Team clipping - ateamcliptar
+
+The data predicted to be contaminated by the presence of A-Team sources should be clipped. This is done by ateamcliptar. It uses the script referenced in _ateamcliptar.control.executable_. Maximal number of its instances can also be specified (_ateamcliptar.control.max_per_node_)
+ 
+### Generation of a master mapfile for target - combine_target
+
+The sortfile script needs just one file that it will use to prepare the subband groups. This step is again a non-modifiable one.
+
+### Sorting the files into groups by frequency - sortmap_target
+
+Before combining files into groups, they need to be sorted by frequency. Script from _sortmap_target.control.executable_ will do that; the number of files within one group is stored as _sortmap_target.argument.numSB_.
+
+### Conversion of the sortfile output into mapfiles - do_sortmap_maps
+
+Next non-modifiable step, this one just converts the sorted file into standard mapfiles.
 
 
 
