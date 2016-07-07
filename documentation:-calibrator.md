@@ -37,7 +37,7 @@ After setting all these parameters, the pipeline is ready to work.
 
 ## Description of the pipeline steps
 
-**Note: plugin-steps do not show up in the statefile**
+**Note: plugin-steps do not show up in the statefile!**
 
 #### Mapfile creation - createmap_cal - plugin-step
 
