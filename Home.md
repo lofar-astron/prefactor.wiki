@@ -25,6 +25,7 @@ The "old" documentation can be found at: <http://www.lofar.org/operations/doku.p
 1. [[FAQ|documentation: faq]]
 
 
+- [[ToDo List|todo]]
 
 
 ## ToDo List:
