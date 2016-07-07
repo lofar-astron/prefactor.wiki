@@ -102,5 +102,30 @@ Before combining files into groups, they need to be sorted by frequency. Script 
 
 Next non-modifiable step, this one just converts the sorted file into standard mapfiles.
 
+#### NDPPP concatenation - dpppconcat
 
+NDPPP will concatenate the measurement sets according to the mapfiles from do_sortmap_maps step. The data will be additionally processed by AOFlagger. This step is under control of the _dpppconcat.control.max_per_node_ parameter.
 
+#### Check if there is enough unflagged data to proceed - check_unflagged
+
+This step is designed to check the unflagged data fraction using the script under _check_unflagged.control.executable_ and if it is lower than _check_unflagged.argument.min_fraction_, the pipeline will stop.
+
+#### Expunge files that are overflagged from the mapfile - check_unflagged_map - plugin-step
+
+All those files that do not meet the `min_unflagged_fraction` criterion need to be excluded from the mapfile so further steps don't use them. A non-modifiable step.
+
+#### Phase calibration using the Global Sky Model (GSM) - gsmcalibtarget
+
+During this step the remaining data will be calibrated using the BBS. Only phase corrections will be calculated and applied, and the skymodel would be taken from the gsm.py. List of the parameters that can be altered include the parset (_gsmcalibtarget.argument.parset_), the target skymodel (_gsmcalibtarget.argument.catalog_), and the number of simultaneous instances _gsmcalibtarget.control.max_per_node_. 
+
+#### Single entry mapfile - h5_imp_gsmsol_map - plugin-step
+
+Non-modifiable step, it generates new mapfile, with only one entry that contains all the files necessary for subsequent steps.
+
+#### Solution import - h5imp_gsmsol
+
+Now the all the instrument tables will be imported using LoSoTo, into one file. Pathto the Losotoimporter.py (_h5imp_gsmsol.control.executable_) must be properly specified.
+
+#### Phase solutions plotting - plot_gsm_phases
+
+During this step diagnostic phase plots for target will be created. These plots will be generated using LoSoTo script (_plot_gsm_phases.control.executable_), with respect to the reference antenna set with _plot_gsm_phases.argument.LoSoTo.Steps.plot.Reference_. A prefix of the name of output files should be specified in _plot_gsm_phases.argument.LoSoTo.Steps.plot.Prefix_.
