@@ -12,6 +12,7 @@ The parsets available in the prefactor parsets directory (Pre-Facet-Cal.parset, 
 Copy them to new files, easy to identify, it will help you when you will run many processes.
  
 Some parameters must be modified:
+
      # parameters you will need to adjust
      ! avg_timestep = 2 # averaging step in time. Usually this should be set so that the data gets averaged to 4 seconds time resolution.
      ! avg_freqstep = 2 # averaging step in frequency. Usually this should be set so that the data gets averaged to 4 ch/SB frequency resolution.
