@@ -1,4 +1,6 @@
-# Target Pipeline - WIP section
+# Target Pipeline
+
+**This is work in progress!!!**
 
 Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/documentation:-calibrator) has finished and the calibration results are good, then target processing can be started. The target pipeline is organised in a virtually same manner as the calibrator one. First of all, new variables have to be set.
 
@@ -47,52 +49,56 @@ The theoretically fixed parameters begin with the paths section:
 If these parameters are set, the target pipeline can be started.
 
 
-### Inspection directory creation - mk_inspect_dir
+## Description of the pipeline steps
+
+**Note: plugin-steps do not show up in the statefile!**
+
+#### Inspection directory creation - mk_inspect_dir - plugin-step
 
 The target run starts with creation of the inspection directory (if it is not present). Path to this directory is stored as _inspection_directory_.
 
 
-### Mapfile creation - createmap_target
+#### Mapfile creation - createmap_target - plugin-step
 
 The second step involves creation of a list of files to be processed. Selection is based on the user-defined input parameters _target_input_path_ and _target_input_pattern_. Once the mapfile is created, the files included in it should not be deleted or modified, as it might cause pipeline to fail (especially if it is ran step-by-step or resumed from some point).
 
-### Combining all entries into one mapfile - combine_data_target_map
+#### Combining all entries into one mapfile - combine_data_target_map - plugin-step
 
 The sortfile script needs to have one input file, and this file is created in this step. No user-modifiable entries for this section.
 
-### Download the IONEX data - get_ion_files
+#### Download the IONEX data - get_ion_files
 
 IONEX files contain the information on the ionospheric state in each day. This step manages downloading of the IONEX data for each of the days covered by the selected measurement sets._ get_ion_files.control.executable_ points to the path of the IONEX file downloader, _get_ion_files.argument.ionex_server_ and _get_ion_files.argument.ionex_prefix_ are used to specify where from and which files should be downloaded, and _get_ion_files.argument.ionexPath_ specifies the path where they are to be stored.Error tolerance is also included.
 
-### Creation of a parmDB with the calibration data - trans
+#### Creation of a parmDB with the calibration data - trans
 
 NDPPP will be used to transfer the solutions, and it need a parmDB file with them to do so. It uses the executable file from _trans.control.executable_, _trans.argument.store_directory_ specifies where the npy files are. IONEX data is also necessary here. The maximum number of instances is controlled by _trans.control.max_per_node_.
 
-### Generation of the mapfile of parmDB data - parmmap
+#### Generation of the mapfile of parmDB data - parmmap - plugin-step
 
 A non-modifiable step in which paths to parmDBs from the previous one are stored into one mapfile
 
-### Preprocessing of the target data with NDPPP - ndppp_prep_target
+#### Preprocessing of the target data with NDPPP - ndppp_prep_target
 
 Similarly to the calibrator, the target also has to be preprocessed. Data are averaged according to _ndppp_prep_target.argument.avg.timestep_ and _ndppp_prep_target.argument.avg.freqstep_, baselines from _ndppp_prep_target.argument.flag1.baseline_ are flagged, and the transferred solutions are applied. _ndppp_prep_target.control.max_per_node _ and _ndppp_prep_target.argument.numthreads_ control the number of simultaneous instances of the NDPPP.
 
-### A-Team contribution prediction - ateamtarget
+#### A-Team contribution prediction - ateamtarget
 
 One of the options that BBS has is the prediction of A-Team sources contribution. If it is significant, the affected data can be flagged out. The predictions are carried out according to _teamtarget.argument.parset_ and _ateamtarget.argument.catalog_. _ateamtarget.control.max_per_node_ controls the maximum number of BBS script to run at once.
 
-### A-Team clipping - ateamcliptar
+#### A-Team clipping - ateamcliptar
 
 The data predicted to be contaminated by the presence of A-Team sources should be clipped. This is done by ateamcliptar. It uses the script referenced in _ateamcliptar.control.executable_. Maximal number of its instances can also be specified (_ateamcliptar.control.max_per_node_)
  
-### Generation of a master mapfile for target - combine_target
+#### Generation of a master mapfile for target - combine_target - plugin-step
 
 The sortfile script needs just one file that it will use to prepare the subband groups. This step is again a non-modifiable one.
 
-### Sorting the files into groups by frequency - sortmap_target
+#### Sorting the files into groups by frequency - sortmap_target
 
 Before combining files into groups, they need to be sorted by frequency. Script from _sortmap_target.control.executable_ will do that; the number of files within one group is stored as _sortmap_target.argument.numSB_.
 
-### Conversion of the sortfile output into mapfiles - do_sortmap_maps
+#### Conversion of the sortfile output into mapfiles - do_sortmap_maps - plugin-step
 
 Next non-modifiable step, this one just converts the sorted file into standard mapfiles.
 
