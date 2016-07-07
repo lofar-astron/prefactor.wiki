@@ -1,4 +1,6 @@
-# Calibrator Pipeline - WIP section
+# Calibrator Pipeline 
+
+**This is work in progress!!!**
 
 The main goal of the calibrator pipeline is to prepare the instrument tables that will be later used to transfer solutions from the calibrator source. Calibrator pipeline produces also a number of diagnostic plots that should be reviewed in order to locate and fix calibration errors, or RFI-contaminated subbands. 
 
@@ -33,7 +35,11 @@ The second group of parameters is generally machine-dependent and theoretically 
 
 After setting all these parameters, the pipeline is ready to work.
 
-### Mapfile creation - createmap_cal
+## Description of the pipeline steps
+
+**Note: plugin-steps do not show up in the statefile**
+
+### Mapfile creation - createmap_cal - plugin-step
 
 The first step involves creation of a list of files to be processed. Selection is based on the user-defined input parameters _cal_input_path_ and _cal_input_pattern_. Once the mapfile is created, the files included in it should not be deleted or modified, as it might cause pipeline to fail (especially if it is ran step-by-step or resumed from some point).
 
@@ -53,7 +59,7 @@ Finally, _ndppp_prep_cal.control.error_tolerance_ determines whether failure cau
 
 BBS is used to calibrate each of the pre-processed files for the calibrator. A skymodel should be specified as _calibrator_skymodel_. Other adjustable parameters include the maximal number of the bbs instances to be ran at once (_calib_cal.control.max_per_node_ ), and _calib_cal.control.error_tolerance_. By default, a standard parset attached to the prefactor package will be used - path to which is stored under _calib_cal_parset_. This parset performs SOLVE and CORRECT steps on the DATA column, solves for XX and YY gains and takes into account the differential Faraday Rotation. The output instrument tables are stored within the measurement sets. 
 
-### Collating the instrument tables - h5_imp_map
+### Collating the instrument tables - h5_imp_map - plugin-step
 
 In this step a "master" instrument table is created. There are no adjustable parameters here.
 
@@ -61,7 +67,7 @@ In this step a "master" instrument table is created. There are no adjustable par
 
 As the solutions will be manipulated using LoSoTo, it is necessary to import the master instrument table to LoSoTo format. This step involves using one of the scripts that come with prefactor installation, losotoImporter.py. Its location is stored under _losoto_importer_ parameter. Error tolerance is also included.
 
-### Inspection directory creation - mk_inspect_dir
+### Inspection directory creation - mk_inspect_dir - plugin-step
 
 An inspection directory is the one where all the plots are placed. If it is not present, the pipeline will automatically create it. Path to this directory is stored as _inspection_directory_.
 
@@ -94,7 +100,7 @@ Last but not least, phase offsets between two polarisations have to be fitted th
 
 From now on only diagnostic material will be created/copied. In this step the phase solutions are plotted. They will be made with respect to the reference antenna (_plot_cal_phases.argument.LoSoTo.Steps.plot.Reference_), previously set in the variables section. Results will be placed in the _inspection_directory_
 
-### Generate a mapfile for all the inspection png files - createmap_cal_pngs
+### Generate a mapfile for all the inspection png files - createmap_cal_pngs - plugin-step
 
 To simplify the copying process, a mapfile pointing to each and every png diagnotic plot will be created.
 
@@ -102,7 +108,7 @@ To simplify the copying process, a mapfile pointing to each and every png diagno
 
 All the png files are now copied to the _inspection_directory_.
 
-### Generate a mapfile for all the inspection pdf files - createmap_cal_pdfs
+### Generate a mapfile for all the inspection pdf files - createmap_cal_pdfs - plugin-step
 
 Same as for the pngs, but this time for pdfs.
 
@@ -110,11 +116,11 @@ Same as for the pngs, but this time for pdfs.
 
 Again, same as for pngs, but for pdfs.
 
-### Create a directory for the npy files - mk_cal_values_dir
+### Create a directory for the npy files - mk_cal_values_dir - plugin-step
 
 All created npy files should be placed on one directory. This step puts them in the directory specified as _mk_cal_values_dir.control.directory_.
 
-### Generate a mapfile for all the npy files - createmap_cal_npys
+### Generate a mapfile for all the npy files - createmap_cal_npys - plugin-step
 
 Once a directory for npys is ready, they can be copied there. A mapfile is created to store the information where to find them.
 
