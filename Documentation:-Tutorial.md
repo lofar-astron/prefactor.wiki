@@ -5,7 +5,8 @@
 
 **Run prefactor pipelines on CEP3** 
 
-* Copy the pipeline configuration file pipeline.cfg must be copied from /opt/cep/lofar/current/share/pipeline/pipeline.cfg
+* Copy the pipeline configuration file pipeline.cfg must be copied from 
+     /opt/cep/lofar/current/share/pipeline/pipeline.cfg
 
 * Modify the paths for runtime and working directories, and add the necessary recipes in the recipe_directories, to run prefactor for instance:
      
