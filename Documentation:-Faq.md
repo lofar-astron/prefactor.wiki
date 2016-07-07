@@ -56,3 +56,12 @@ That was caused by a bug in an old version of the genericpipeline. Update the so
     2016-04-25 15:53:23 ERROR   genericpipeline: *******************************************
 
 The given path points to a file that either doesn't exist or that does not have the execute flag set on the file system ("`chmod +x`"). Usually this affects executables that are defined in the pipeline parset. So make sure that the variables in the pipeline parset point to the right files, and check if the execute flag is set. 
+
+#### Random Error with `{{ <variable_name> }}`
+**Your pipeline run fails with a random error** and somewhere in the log the string `{{ <variable_name> }}` shows up.  
+E.g: `ERROR   genericpipeline: {{ msss_find_data_script }} is an invalid value for ExecField executable` or:
+
+    ERROR   genericpipeline.executable_args: Remote process python /homea/htb00/htb003/lofar_jureca_2-15/lib/python2.7/site-packages/lofarpipe/recipes/nodes/python_plugin.py ['{{ field_name }}', [...]
+
+You probably removed the "!" from the lines where the variables are defined. These are not remark tags, they are signs that tell the pipeline engine that this is a variable definition.
+
