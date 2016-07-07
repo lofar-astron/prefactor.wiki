@@ -15,7 +15,7 @@ Before calibration can be started, it is necessary to alter some parameters in t
 * `calibrator_skymodel`  - path to the skymodel for the calibrator
 * `inspection_directory` - path to the directory where all the diagnostic plots will be saved
 * `cal_values_directory` - path to a directory where the pipeline will store calibration values
-* `flag_baselines` - NDPPP-style pattern for baselines, which should be flagged.
+* `flag_baselines` - NDPPP-style pattern for baselines which should be flagged.
 * `reference_station` - which station should be taken as a reference one for the phase plots?
 
 The second group of parameters is generally machine-dependent and theoretically does not need to be revised if another observation is to be processed. These are paths to the scripts that come as a part of the github package, maximum allowed simultaneous instances of Therefore, it is useful to alter these parameters only once and keep such parset as a template. The complete list is:
