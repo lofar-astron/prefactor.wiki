@@ -2,7 +2,11 @@ Missing here: how to run a pipeline. Some general information, plus possibly an 
 
 **How to run prefactor on CEP3** 
 
-**preparation of data
+** preparation of data
+all SB all time chuncs but start with small chunk
+
+** parset to modify 
+
 
 
 In order to run a pipeline on CEP3, the pipeline configuration file pipeline.cfg must be copied from /opt/cep/lofar/current/share/pipeline/pipeline.cfg, it is necessary to specify the correct paths for runtime and working directories, and add the necessary recipes in the recipe_directories, to run prefactor for instance:
