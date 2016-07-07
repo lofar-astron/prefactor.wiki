@@ -1,6 +1,6 @@
 # Target Pipeline - WIP section
 
-Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/documentation:-calibrator) has finished, target processing can be started. The target pipeline is organised in a virtually same manner as the calibrator one. First of all, new variables have to be set.
+Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/documentation:-calibrator) has finished and the calibration results are good, then target processing can be started. The target pipeline is organised in a virtually same manner as the calibrator one. First of all, new variables have to be set.
 
 ## Setting up the parameters
 
@@ -19,7 +19,7 @@ Similarly to the calibrator pipeline, there are two sections of variables. The f
 * `min_unflagged_fraction` - minimum fraction of unflagged data after RFI flagging and A-team clipping; if the quantity of data left after flagging is smaller, the pipeline will stop
 * `reference_station `- which station should be taken as a reference one for the phase plots?
 
-There is a subgroup of the parameters, that is connected to the (optional) RMExtract. These are:
+There is a subgroup of the parameters, that is connected to the RMExtract. These are:
 
 * `ionex_server` - address of the ionex server, or 'none' to disable downloads
 * `ionex_prefix` - prefix of the ionex files
@@ -27,18 +27,18 @@ There is a subgroup of the parameters, that is connected to the (optional) RMExt
 
 The theoretically fixed parameters begin with the paths section:
 
-`* ATeam_predict_parset ` - path where the A-Team prediction parset is stored
-`* gsm_cal_parset ` - path to the global sky model calibration parset
-`* ATeam_skymodel ` - path to the model for the A-Team sources
-`* losoto_importer` - path to the losoto importer script
-`* get_ion_script`  - path to the IONEX data downloader
-`* transfer_script ` - path to the script that transfers the gains after RMExtraction
-`* ATeam_Clipper ` - path to the A-Team clipping script
-`* sortmap_script ` - path to the script that sorts the target data by frequency
-`* check_flagged_script ` - path to the script that checks the amount of flagged data
-`* plotphases_script ` - path to the phase plotting script
-`* losoto_executable` - path to LoSoTo
-`* flagging_strategy` - path to the strategy file for RFIConsole
+* `ATeam_predict_parset ` - path where the A-Team prediction parset is stored
+* `gsm_cal_parset ` - path to the global sky model calibration parset
+* `ATeam_skymodel ` - path to the model for the A-Team sources
+* `losoto_importer` - path to the losoto importer script
+* `get_ion_script`  - path to the IONEX data downloader
+* `transfer_script ` - path to the script that transfers the gains after RMExtraction
+* `ATeam_Clipper ` - path to the A-Team clipping script
+* `sortmap_script ` - path to the script that sorts the target data by frequency
+* `check_flagged_script ` - path to the script that checks the amount of flagged data
+* `plotphases_script ` - path to the phase plotting script
+* `losoto_executable` - path to LoSoTo
+* `flagging_strategy` - path to the strategy file for RFIConsole
 * `num_proc_per_node `- number of processes to use per step per node
 * `num_proc_per_node_limit` - number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)
 * `max_dppp_threads` - number of threads per process for NDPPP
