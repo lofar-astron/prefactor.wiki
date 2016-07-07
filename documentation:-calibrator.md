@@ -20,13 +20,13 @@ Before calibration can be started, it is necessary to alter some parameters in t
 
 The second group of parameters is generally machine-dependent and theoretically does not need to be revised if another observation is to be processed. These are paths to the scripts that come as a part of the github package, maximum allowed simultaneous instances of Therefore, it is useful to alter these parameters only once and keep such parset as a template. The complete list is:
 
-* `calib_cal_parset` - path to the calibcal parset
-* `losoto_importer`  - path to the losoto importer script
-* `fitclock_script` - path to the clock/TEC fitting script
-* `fitamps_script`  - path to the amplitude fitting script
-* `plotsols_script `- path to the npy viewing script
-* `fit_XYoffset_script` - path to the phase offset fitting script
-* `plotphases_script` - path to the phase plotting script
+* `calib_cal_parset` - path to the calibcal parset, that comes with prefactor
+* `losoto_importer`  - path to the losoto importer script, that comes with prefactor
+* `fitclock_script` - path to the clock/TEC fitting script, that comes with prefactor
+* `fitamps_script`  - path to the amplitude fitting script, that comes with prefactor
+* `plotsols_script `- path to the npy viewing script, that comes with prefactor
+* `fit_XYoffset_script` - path to the phase offset fitting script, that comes with prefactor
+* `plotphases_script` - path to the phase plotting script, that comes with prefactor
 * `losoto_executable` - path to LoSoTo
 * `num_proc_per_node `- number of processes to use per step per node
 * `num_proc_per_node_limit` - number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)
