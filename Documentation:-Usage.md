@@ -12,7 +12,8 @@ The parsets available in the prefactor parsets directory (Pre-Facet-Cal.parset, 
 Copy them to new files, easy to identify, it will help you when you will run many processes.
  
 Some parameters depend on the observation to be process and need to be modified, others are more "machine-dependent", so they are set once for all processes (see next section for a full list of parameters).
-Here is the section of the parset which must be modified:
+
+**Here is the set of parsets which must be modified**:
 
      # parameters you will need to adjust
      ! avg_timestep = 2 # averaging step in time. 
@@ -30,7 +31,17 @@ Here is the section of the parset which must be modified:
      ! flag_baselines = [CS013HBA*] # NDPPP-style pattern for baselines which should be flagged.
      ! reference_station = CS001HBA0 # which station should be taken as a reference one for the phase plots?
 
+The following are the **machine-dependent parameters you need to modify just once for all your processes**:
 
+     # number of processes to use per step per node
+     ! num_proc_per_node        = 10
+     # number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)
+     ! num_proc_per_node_limit  = 4
+     # number of threads per process for NDPPP
+     ! max_dppp_threads         =  8
+
+Furthermore, **the actual paths to your prefactor directory must be specified**.
+All the other parameters in the script may be left unchanged!
 
 - running the pipeline
 - re-starting the pipeline
