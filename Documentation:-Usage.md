@@ -31,6 +31,11 @@ Some parameters depend on the observation to be process and need to be modified,
      ! flag_baselines = [CS013HBA*] # NDPPP-style pattern for baselines which should be flagged.
      ! reference_station = CS001HBA0 # which station should be taken as a reference one for the phase plots?
 
+Setting flag_baselines = [CS013HBA*] is needed in old data where a technical issue was present in that antenna.
+New data should not have any problem, but it is always wise checking.
+The reference_station should be a station that actually took place in the observation, and didn't
+do anything strange.It is worth checking the plots and possibly change the reference station.
+
 The following are the **machine-dependent parameters you need to modify just once for all your processes**:
 
      # number of processes to use per step per node
@@ -52,7 +57,7 @@ Once you have the data and the parsets ready, you can run the pipeline using the
 
      genericpipeline.py My_prefactor_calibrator.parset -d -c pipeline.cfg
  
-You can choose to either run the Pre-Facet-Cal.parset, which run both the calibrator and the target pipelines, or run separately the Pre-Facet-Calibrator.parset first and the Pre-Facet-Target.parset, afterwards.
+You can choose to either run the Pre-Facet-Cal.parset, which run both the calibrator and the target pipelines, or run separately the Pre-Facet-Calibrator.parset and the Pre-Facet-Target.parset, one after the other.
 
 
 
