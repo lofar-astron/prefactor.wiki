@@ -32,3 +32,5 @@ Run the genericpipeline script:
 
     genericpipeline.py My_process.parset -d -c pipeline.cfg
 
+**Edit the parsets**
+
