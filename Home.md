@@ -14,8 +14,8 @@ The "old" documentation can be found at: <http://www.lofar.org/operations/doku.p
 
 ## Documentation
 1. [[Installation & Setup|documentation:-installation]]
-1. [[Running a Pipeline|documentation:-usage]]
-1. [[The Pipelines|documentation:-pipelines]]
+1. [[Running a Prefactor pipeline|documentation:-usage]]
+1. [[The Prefactor pipelines|documentation:-pipelines]]
   1. [[The Calibrator Pipeline|documentation:-calibrator]]
     1. [[Checking the Diagnostic Plots|documentation:-diagnostic-plots]]
   1. [[The Target Pipeline|documentation:-target]]
