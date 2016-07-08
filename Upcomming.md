@@ -21,6 +21,7 @@
 - automatic generation of TGSS skymodel
 - automatic selection of calibrator skymodel
 - better handling of the A-team, (more selective clipping, dumb-smart demixing, or whatever) [#57](https://github.com/lofar-astron/prefactor/issues/57)
+- full removal of flagged stations [#15](https://github.com/lofar-astron/prefactor/issues/15)
 
 ### Unscheduled 
 
