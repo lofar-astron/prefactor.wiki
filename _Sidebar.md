@@ -10,6 +10,7 @@
   1. [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
 1. [[Tutorial: running prefactor|documentation:-Tutorial]]
 1. [[Usage Notes|documentation:-notes]]
-1. [[FAQ|documentation: faq]]
+1. [[FAQ|documentation:-faq]]
 
-- [[ToDo List|todo]]
+##### Development
+[[ToDo List|todo]]
