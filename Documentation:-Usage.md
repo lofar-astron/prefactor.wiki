@@ -80,7 +80,11 @@ It can happen that the pipeline stops with a message like this:
      ERROR   genericpipeline: LOFAR Pipeline finished unsuccesfully.
      WARNING genericpipeline: recipe genericpipeline completed with errors
 
+You need to read the log of that run to identify the reason why it stopped.
+If you identify the problem and it does not affect the product that have been already produced, you can launch the pipeline again, after correcting the issue causing the process to stop.
 
+If not, you may want to re-start the process from scratch. 
+To do so, you need to 
 
 
 - re-running parts of the pipeline
