@@ -8,16 +8,21 @@
 - correction of ionospheric Faraday rotation with RMwriter
 - more diagnostic plots
 - applying solutions done with NDPPP
+- deep cleaning in initsubtract
 
 ### Version 2. or version 3.
 
-- solving done in NDPPP
+- phase solving for the target done in NDPPP [#60](https://github.com/lofar-astron/prefactor/issues/60)
+- A-team prediction done in NDPPP
+- more flexibility for deep cleaning [#56](https://github.com/lofar-astron/prefactor/issues/56)
 
 ### Version 3.0
 
-- 
+- automatic generation of TGSS skymodel
+- automatic selection of calibrator skymodel
+- better handling of the A-team, (more selective clipping, dumb-smart demixing, or whatever) [#57](https://github.com/lofar-astron/prefactor/issues/57)
 
 ### Unscheduled 
 
 - peeling script [#51](https://github.com/lofar-astron/prefactor/issues/51)
-
+- installation / setup script [#55](https://github.com/lofar-astron/prefactor/issues/55) 
