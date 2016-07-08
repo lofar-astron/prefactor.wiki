@@ -15,13 +15,18 @@ Some parameters depend on the observation to be process and need to be modified,
 Here is the section of the parset which must be modified:
 
      # parameters you will need to adjust
-     ! avg_timestep = 2 # averaging step in time. Usually this should be set so that the data gets averaged to 4 seconds time resolution.
-     ! avg_freqstep = 2 # averaging step in frequency. Usually this should be set so that the data gets averaged to 4 ch/SB frequency resolution.
+     ! avg_timestep = 2 # averaging step in time. 
+     #Usually this should be set so that the data gets averaged to 4 seconds time resolution.
+     ! avg_freqstep = 2 # averaging step in frequency. 
+     #Usually this should be set so that the data gets averaged to 4 ch/SB frequency resolution.
      ! cal_input_path = Your/Path/To/Calibrator_ DIR# path to a place where all calibrator measurement sets are stored
-     ! cal_input_pattern = L*.MS #common pattern for the calibrator measurement sets
-     ! calibrator_skymodel = Your/Path/To/Pre-Facet-Cal/skymodels/Your_Calibrator.skymodel # path to the skymodel for the calibrator
-     ! inspection_directory = /Your/Path/To/working_dir/Inspection_dir # path to the directory where all the diagnostic plots will be saved
-     ! cal_values_directory = /Your/Path/To/working_dir/Output_dir # path to a directory where the pipeline will store calibration values
+     ! cal_input_pattern = L*.MS # common pattern for the calibrator measurement sets
+     ! calibrator_skymodel = Your/Path/To/Pre-Facet-Cal/skymodels/Your_Calibrator.skymodel 
+     # path to the skymodel for the calibrator
+     ! inspection_directory = /Your/Path/To/working_dir/Inspection_dir 
+     # path to the directory where all the diagnostic plots will be saved
+     ! cal_values_directory = /Your/Path/To/working_dir/Output_dir 
+     # path to a directory where the pipeline will store calibration values
      ! flag_baselines = [CS013HBA*] # NDPPP-style pattern for baselines which should be flagged.
      ! reference_station = CS001HBA0 # which station should be taken as a reference one for the phase plots?
 
