@@ -31,7 +31,7 @@ That happens when one step didn't generate a mapfile. Usually that means that th
     2016-02-04 13:33:56 ERROR   genericpipeline: No module named PipelineStep_createMapfile  
     2016-02-04 13:33:56 ERROR   genericpipeline: *******************************************  
 
-(The exact name of the missing module varies.) You are probably missing one of the entries in the ''recipe_directories'' setting in your ''pipeline.cfg'', or one of those entries doesn't work. Make sure both entries point to the correct directories, and that the missing module can be found in the ''plugins'' subdirectory of one of those two entries.
+(The exact name of the missing module varies.) You are probably missing one of the entries in the `recipe_directories` setting in your `pipeline.cfg`, or one of those entries doesn't work. Make sure both entries point to the correct directories, and that the missing module can be found in the `plugins` subdirectory of one of those two entries. Check the [[Installation & Setup|documentation:-installation]] page for the description on how to set up the `pipeline.cfg`.
 
 
 #### Missing "h5imp_cal_losoto.h5"
