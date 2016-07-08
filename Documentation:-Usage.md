@@ -53,15 +53,34 @@ See the tutorial section for detailed parameters to be used to run prefactor on 
 
 **Running the pipeline**
 
-Once you have the data and the parsets ready, you can run the pipeline using the genericpipeline script:
+Once you have the data and the parsets ready, you can run the pipeline using the genericpipeline script, e.g.:
 
      genericpipeline.py My_prefactor_calibrator.parset -d -c pipeline.cfg
  
 You can choose to either run the Pre-Facet-Cal.parset, which run both the calibrator and the target pipelines, or run separately the Pre-Facet-Calibrator.parset and the Pre-Facet-Target.parset, one after the other.
 
+While the pipeline runs, in the specified "runtime_directory" (see previous section) new files are generated in a directory named after the parset name (e.g if you are running pippo.parset a dir pippo will appear in your runtime_directory). 
+
+     ls pippo/
+     logs  mapfiles	parsets  statefile
+
+The logs dir contains all the logs of the pipeline runs, identified by the date and time of execution, e.g.:
+
+    ls pippo/logs/2016-06-30T15:07:21/pipeline.log
+    
+These are useful to follow the status of the process and possibly identify reasons why a process crashed.
+
+The results of the pipeline will be written in the working_directory specified in the pipeline.cfg.
+
+
+**Re-starting the pipeline**
+
+It can happen that the pipeline stops with a message like this:
+     
+     ERROR   genericpipeline: LOFAR Pipeline finished unsuccesfully.
+     WARNING genericpipeline: recipe genericpipeline completed with errors
 
 
 
 
-- re-starting the pipeline
 - re-running parts of the pipeline
