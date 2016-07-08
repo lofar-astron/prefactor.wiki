@@ -41,8 +41,22 @@ The following are the **machine-dependent parameters you need to modify just onc
      ! max_dppp_threads         =  8
 
 Furthermore, **the actual paths to your prefactor directory must be specified**.
+
 All the other parameters in the script may be left unchanged!
 
-- running the pipeline
+See the tutorial section for detailed parameters to be used to run prefactor on cep3 and in the Initial_subtract parset.
+
+**Running the pipeline**
+
+Once you have the data and the parsets ready, you can run the pipeline using the genericpipeline script:
+
+     genericpipeline.py My_prefactor_calibrator.parset -d -c pipeline.cfg
+ 
+You can choose to either run the Pre-Facet-Cal.parset, which run both the calibrator and the target pipelines, or run separately the Pre-Facet-Calibrator.parset first and the Pre-Facet-Target.parset, afterwards.
+
+
+
+
+
 - re-starting the pipeline
 - re-running parts of the pipeline
