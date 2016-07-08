@@ -70,7 +70,10 @@ The logs dir contains all the logs of the pipeline runs, identified by the date 
     
 These are useful to follow the status of the process and possibly identify reasons why a process crashed.
 
-The results of the pipeline will be written in the working_directory specified in the pipeline.cfg.
+While running the pipeline writes a statefile, with all the step which are executed. You need to remove this file if you want to re-run the pipeline from scratch.
+
+The results of the pipeline are written in the working_directory specified in the pipeline.cfg.
+
 
 
 **Re-starting the pipeline**
@@ -84,7 +87,8 @@ You need to read the log of that run to identify the reason why it stopped.
 If you identify the problem and it does not affect the product that have been already produced, you can launch the pipeline again, after correcting the issue causing the process to stop.
 
 If not, you may want to re-start the process from scratch. 
-To do so, you need to 
+To do so, you need to remove the statefile in the runtime_directory (e.g. runtime_directory/pippo/statefile), if you don't the pipeline will consider already executed all the step listed in that file and this will cause that  the issue you possibly identified and correct for, will be still there.
+If the results already saved in the working_directory are affected by your changes, you need to remove all of them before running the pipeline again.
 
 
 - re-running parts of the pipeline
