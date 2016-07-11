@@ -5,4 +5,6 @@ I suggest to inspect the plots in the following order.
 
 ## Examples of Good Solutions
 
-#### amp_allsols.png [[images/p23_amp_allsols.png]]
+#### amp_allsols.png 
+
+[[images/p23_amp_allsol-sm.png]] [[images/p23_amp_allsol-sm.png]] 
