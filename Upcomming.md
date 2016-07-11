@@ -5,7 +5,7 @@
 ### Version 2.0
 
 - handling of non-continuous frequency coverage
-- correction of ionospheric Faraday rotation with RMwriter
+- correction of ionospheric Faraday rotation with RMextract
 - more diagnostic plots
 - applying solutions done with NDPPP
 - deep cleaning in initsubtract
@@ -14,7 +14,7 @@
 
 - phase solving for the target done in NDPPP [#60](https://github.com/lofar-astron/prefactor/issues/60)
 - A-team prediction done in NDPPP
-- more efficient use of RMwriter [#61](https://github.com/lofar-astron/prefactor/issues/61)
+- more efficient use of RMextract [#61](https://github.com/lofar-astron/prefactor/issues/61)
 - more flexibility for deep cleaning [#56](https://github.com/lofar-astron/prefactor/issues/56)
 
 ### Version 3.0
