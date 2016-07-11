@@ -16,6 +16,6 @@ Data taken with the Blue-Gene correlator usually has values within an order of m
 
 #### dclock_allsols.png and dtec_allsols.png
 
-The differential-clock and differential-TEC values are solved for at the same time. So it is useful to also inspect the diagnostic plots together. Below is an example of plots for a good solution.
+The differential-clock and differential-TEC values are solved for at the same time. So it is useful to also inspect the diagnostic plots together. Below is an example of plots for a good solution. For the core stations both d-clock and d-TEC should be close to zero. (Yes one cannot say which line is from a core and which is from a remote stations, but there should be a cluster of lines around zero in both plots.) Remote stations can have different values, but the d-clock values should be reasonable constant in time 
 
 [[images/p23_dclock-good.png|width=340px]] [[images/p23_dtec-good.png|width=340px]] 
