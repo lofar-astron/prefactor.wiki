@@ -5,7 +5,7 @@
 ### Version 2.0
 
 - handling of non-continuous frequency coverage
-- correction of ionospheric Faraday rotation with [RMextract](https://github.com/maaijke/RMextract/tree/master)/RMextract
+- correction of ionospheric Faraday rotation with [RMextract](https://github.com/maaijke/RMextract/tree/master/RMextract)
 - more diagnostic plots
 - applying solutions done with NDPPP
 - deep cleaning in initsubtract
