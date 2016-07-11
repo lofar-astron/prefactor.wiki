@@ -14,6 +14,7 @@
 
 - phase solving for the target done in NDPPP [#60](https://github.com/lofar-astron/prefactor/issues/60)
 - A-team prediction done in NDPPP
+- more efficient use of RMwriter
 - more flexibility for deep cleaning [#56](https://github.com/lofar-astron/prefactor/issues/56)
 
 ### Version 3.0
