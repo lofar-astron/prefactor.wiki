@@ -27,3 +27,9 @@ The differential-clock and differential-TEC values are solved for at the same ti
 The d-clock values of the remote stations can go up to `+/-200`ns and d-TEC up to `+/-1`.
 
 [[images/p23_dclock-good.png|width=340px]] [[images/p23_dtec-good.png|width=340px]] 
+
+#### phase_xx_yy_offset.png
+
+The `phase_xx_yy_offset.png` plot shows the median difference of the phase solutions for the X and the Y antennas (referenced to the third station, in this case `CS002HBA0`)._ This is an artifact of the fact that during station calibration the phases of the X and Y dipoles are not aligned with each other (one would need a polarized calibration source to so that)._
+
+[[images/p23_phase-XYoffset.png|width=600px]] 
