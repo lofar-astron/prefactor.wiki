@@ -16,6 +16,7 @@
 - A-team prediction done in NDPPP
 - more efficient use of RMextract [#61](https://github.com/lofar-astron/prefactor/issues/61)
 - more flexibility for deep cleaning [#56](https://github.com/lofar-astron/prefactor/issues/56)
+- baseline dependent averaging in initsubtract [#62](https://github.com/lofar-astron/prefactor/issues/62)
 
 ### Version 3.0
 
