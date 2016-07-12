@@ -10,6 +10,8 @@ I suggest to inspect the plots in the following order.
 1. `matrix_xx.png` and `matrix_yy.png`
 1. `cal_phases_polXX_dirpointing.png` and `cal_phases_polYY_dirpointing.png`
 
+The pipeline generates more diagnostic plots than are mentioned here. Feel free to have a look at them, but inspecting them is usually not needed.
+
 (Note: in Firefox you can view the full sized image by doing: `right-click` + `"View Image"`)
 
 ## Examples of Good Calibrator Solutions
@@ -36,9 +38,14 @@ The `phase_xx_yy_offset.png` plot shows the median difference of the phase solut
 
 #### matrix_xx.png and matrix_yy.png
 
-These are waterfall plots of the amplitude solutions for the single stations. They give an overview of the RFI situation at the different stations, and can be used to identify which stations are bad e.g. if there are bad stations seen in the `amp_allsols.png` plot.  
+These are waterfall plots of the amplitude solutions for the single stations. They give an overview of the RFI situation at the different stations, and can be used to identify which stations are bad if there are bad stations seen in the `amp_allsols.png` plot.  
 In the plot below there is nothing special going on. (`CS013` is flagged, the far remote stations `RS210`, `RS301`, and `RS509` have the least amount of flux from the calibrator so it is common that their solutions are more noisy.)
 
 [[images/p23_amp_matrix-XX.png|width=340px]] [[images/p23_amp_matrix-YY.png|width=340px]] 
 
+#### cal_phases_polXX_dirpointing.png and cal_phases_polYY_dirpointing.png
 
+These are waterfall plots of the phase solutions for the single stations. They give an overview of the situation similar to the amplitude waterfall plots.  
+In the plot below there are some RFI-plagued frequencies (the noisy horizontal lines), and some sudden phase-offests in `RS407` (which I don't understand). 
+
+[[images/MKSP-BW-cal_phases_polXX_dirpointing.png|width=340px]] [[images/MKSP-BW-cal_phases_polYY_dirpointing.png|width=340px]]
