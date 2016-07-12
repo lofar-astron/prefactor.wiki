@@ -30,6 +30,14 @@ The d-clock values of the remote stations can go up to `+/-200`ns and d-TEC up t
 
 #### phase_xx_yy_offset.png
 
-The `phase_xx_yy_offset.png` plot shows the median difference of the phase solutions for the X and the Y antennas (referenced to the third station, in this case `CS002HBA0`)._ This is an artifact of the fact that during station calibration the phases of the X and Y dipoles are not aligned with each other (one would need a polarized calibration source to so that)._
+The `phase_xx_yy_offset.png` plot shows the median difference of the phase solutions for the X and the Y antennas (referenced to the third station, in this case `CS002HBA0`). This is an artifact of the fact that during station calibration the phases of the X and Y dipoles are not aligned with each other (one would need a polarized calibration source to do that). The resulting phase offsets typically form a line in frequency (`CS013` was flagged in this observations). Sometimes there are spikes at frequencies with bad solutions, if these spikes are in blue (i.e. the green line doesn't include the spike) the this has been detected and flagged by the script. Only when there are spikes or other artifacts in the green line, then one has to intervene.
 
 [[images/p23_phase-XYoffset.png|width=600px]] 
+
+#### matrix_xx.png and matrix_yy.png
+
+
+
+[[images/p23_amp_matrix-XX.png|width=340px]] [[images/p23_amp_matrix-YY.png|width=340px]] 
+
+
