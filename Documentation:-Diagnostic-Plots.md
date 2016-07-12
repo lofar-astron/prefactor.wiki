@@ -1,4 +1,4 @@
-# Checking the prefactor Diagnostic Plots
+# Checking Diagnostic Plots of the prefactor Calibrator Pipeline
 
 The diagnostic plots are written to the `inspection_directory` that you set in the calibrator pipeline parset.
 I suggest to inspect the plots in the following order.
