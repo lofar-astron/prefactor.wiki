@@ -13,5 +13,5 @@
 1. [[FAQ|documentation:-faq]]
 
 ##### Development:
-- [[Upcomming Realeases|upcomming]]
+- [[Upcoming Releases|upcoming]]
 - [[ToDo List|todo]]
