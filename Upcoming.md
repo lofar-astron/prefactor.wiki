@@ -1,4 +1,4 @@
-# Upcomming releases
+# Upcoming releases
 
 **Last updated on: 8.7.2016**
 
