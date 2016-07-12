@@ -12,7 +12,7 @@ I suggest to inspect the plots in the following order.
 
 (Note: in Firefox you can view the full sized image by doing: `right-click` + `"View Image"`)
 
-## Examples of Good Solutions
+## Examples of Good Calibrator Solutions
 
 #### amp_allsols.png 
 
@@ -36,7 +36,8 @@ The `phase_xx_yy_offset.png` plot shows the median difference of the phase solut
 
 #### matrix_xx.png and matrix_yy.png
 
-
+These are waterfall plots of the amplitude solutions for the single stations. They give an overview of the RFI situation at the different stations, and can be used to identify which stations are bad e.g. if there are bad stations seen in the `amp_allsols.png` plot.  
+In the plot below there is nothing special going on. (`CS013` is flagged, the far remote stations `RS210`, `RS301`, and `RS509` have the least amount of flux from the calibrator so it is common that their solutions are more noisy.)
 
 [[images/p23_amp_matrix-XX.png|width=340px]] [[images/p23_amp_matrix-YY.png|width=340px]] 
 
