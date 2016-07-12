@@ -14,13 +14,13 @@ The "old" documentation can be found at: <http://www.lofar.org/operations/doku.p
 
 ## Documentation
 1. [[Installation & Setup|documentation:-installation]]
-1. [[Running a prefactor pipeline|documentation:-usage]]
-1. [[The prefactor pipelines|documentation:-pipelines]]
+1. [[Running a prefactor Pipeline|documentation:-usage]]
+1. [[The prefactor Pipelines|documentation:-pipelines]]
   1. [[The Calibrator Pipeline|documentation:-calibrator]]
     1. [[Checking the Diagnostic Plots|documentation:-diagnostic-plots]]
   1. [[The Target Pipeline|documentation:-target]]
   1. [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
-1. [[Tutorial: running prefactor|documentation:-Tutorial]]
+1. [[Tutorial: Running prefactor|documentation:-Tutorial]]
 1. [[Usage Notes|documentation:-notes]]
 1. [[FAQ|documentation: faq]]
 
