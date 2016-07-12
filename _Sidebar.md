@@ -2,8 +2,8 @@
 
 ##### Documentation:
 1. [[Installation & Setup|documentation:-installation]]
-1. [[Running a Pre-factor Pipeline|documentation:-usage]]
-1. [[The Pre-factor Pipelines|documentation:-pipelines]]
+1. [[Running a prefactor Pipeline|documentation:-usage]]
+1. [[The prefactor Pipelines|documentation:-pipelines]]
   1. [[The Calibrator Pipeline|documentation:-calibrator]]
     1. [[Checking the Diagnostic Plots|documentation:-diagnostic-plots]]
   1. [[The Target Pipeline|documentation:-target]]
