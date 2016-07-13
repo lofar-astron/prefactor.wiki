@@ -13,7 +13,7 @@
 ### to be implemented for Version 2.
 
 - phase solving for the target done in NDPPP [#60](https://github.com/lofar-astron/prefactor/issues/60)
-- A-team prediction done in NDPPP
+- A-team prediction done in NDPPP [#63](https://github.com/lofar-astron/prefactor/issues/63)
 - baseline dependent averaging in initsubtract [#62](https://github.com/lofar-astron/prefactor/issues/62)
 
 ### Version 3.0
