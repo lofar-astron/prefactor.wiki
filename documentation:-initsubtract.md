@@ -126,9 +126,45 @@ Plots of images and corresponding masks will be now created. Just like for the h
 
 #### Move the created images to the inspection directory - move_low2
 
-All created low-res images will be now placed in the inspection directory, as it was done for the low-res data.
+All created low-res images will be now placed in the inspection directory, as it was done for the hi-res data.
 
-#### 
+#### Convert low-res FITS to casa images - fits_to_image_low
+
+Once again, FITS files need to be converted to image format so they can be exported to BBS.
+
+#### Convert CASA images to the BBS skymodel format - casa_to_bbs_low
+
+And now these images are converted to skymodels.
+
+#### Convert skymodels to sourceDBs - make_sourcedb_low
+
+The low-res sourceDBs will now be constructed.
+
+#### Expand the sourceDB mapfile - expand_sourcedb_low -plugin-step
+
+Low-res sourceDBs will be now expanded so that there is one entry per each file.
+
+#### Subtraction of the low-res model - subtract_low
+
+NDPPP will now process the low-res data, predict, corrupt, and subtract them. This is the last step that is just an analog of the high-res ones.
+
+#### Merging hi- and low-res skymodels - merge
+
+The final skymodel is created on a basis of both high- and low-res models. The path to the appropriate script is given as _merge.control.executable_. Error tolerance is used here.
+
+#### Creating a map of all the plots - createmap_plots - plugin-step
+
+This plugin-step will create a mapfile that has the information about all the plots produced. It is a non-modifiable step.
+
+#### Moving of the plots to the input data directory - move_plots
+
+In the last step of this pipeline, all the created plots will end up in the input directory.
+
+
+
+
+
+
 
 
 
