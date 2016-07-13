@@ -44,7 +44,7 @@ value as the `working_directory`
   1. `working_directory`: This is the directory where the processed data of the intermediate and final steps is put. Set this to a directory on your data disk, e.g. `/data/scratch/<username>/PipelineExample`
   1. `recipe_directories`: This is a list of directories where the pipeline searches for recipes and plugins. There should already be an entry there, but another needs to be added so that the plugin scripts of prefactor are found. You need to add the pre-facet calibration directory to this list (so that the `plugins` directory is a subdirectory of one of the `recipe\_directories`). E.g.:  
 `recipe_directories = [%(pythonpath)s/lofarpipe/recipes,/home/<username>/software/prefactor]`
-1. There may be empty entries in the `[DEFAULT]` section of the `pipeline.cfg`. This was set during the installation of the LOFAR software and usually no need to worry.
+1. There may be empty entries in the `[DEFAULT]` section of the `pipeline.cfg`. This was set during the installation of the LOFAR software and usually is no need to worry.
 1. In case you do not run it on a cluster, you need to tell the pipeline to start the processes on the local machine:
   1. Search for the section [cluster], set the entry clusterdesc to:  
      `(lofarroot)s/share/local.clusterdesc`
