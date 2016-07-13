@@ -112,6 +112,32 @@ Inputless step that re-groups mapfile so there is one group per band.
 
 After the high-res data have been subtracted, the low-res model should be calculated and subtracted. To acquire one, similar procedure as for the high-res ones should be re-created. All the inputs are analogous as for the high-res run.
 
+#### Low-res mask - mask_low
+
+As for the high-res data, the low-res ones need a mask. Now one will be created.
+
+#### Second low-res imaging - wsclean_low2
+
+Imaging with mask applied. Same as for the hi-res set.
+
+#### Plotting of the images and corresponding masks - plot_im_low
+
+Plots of images and corresponding masks will be now created. Just like for the high-res step.
+
+#### Move the created images to the inspection directory - move_low2
+
+All created low-res images will be now placed in the inspection directory, as it was done for the low-res data.
+
+#### 
+
+
+
+
+
+
+
+
+
 
 
 
