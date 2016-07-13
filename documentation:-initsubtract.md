@@ -81,7 +81,43 @@ All the mask-applied hi-res images will be placed in the inspection directory.
 WSClean writes out FITS files, and the input of the skymodel-creating scripts is based on CASA images. This step is needed to convert from the first to the second ones. The script is located in _fits_to_image_high.control.executable_ and error tolerance is applied.
 
 #### Create BBS skymodels - casa_to_bbs_high
+
 High resolution images will now be converted into skymodels that can be used by the BBS. _casa_to_bbs_high.control.executable_ is used for that.
+
+#### Convert hi-res skymodels into sourceDBs - make_sourcedb_high
+
+Skymodels will be now converted into sourceDBs, that NDPPP will use to calibrate the data. This step uses script from _make_sourcedb_high.control.executable_. Error tolerance applies.
+
+#### Expand sourceDBs - expand_sourcedb_high - plugin-step
+
+An inputless step that expands the sourceDBs so that there is one entry for each file.
+
+#### Convert parmDBs to real/imaginary format - parmdbs_to_realimag
+
+All parmDBs are to be converted to the real/imaginary format. This is done by a script from _parmdbs_to_realimag.control.executable_. And error tolerance, of course.
+
+#### NDPPP prediction, corruption and subtraction for the hi-res data - subtract_high
+
+NDPPP will be now called to perform all the steps necessary to exclude the high-res data from the measurement sets. _subtract_high.control.max_per_node_ and _subtract_high.argument.numthreads_ should be set according to the system performance. Also, error tolerance applies.
+
+#### NDPPP correction of the `SUBTRACTED_DATA_HIGH` column - correct_high
+
+Once again NDPPP will be used - this time to apply correction for the subtracted data, and average it before imaging. Same parameters apply.
+
+#### Regroup mapfiles - regroup_map - plugin-step
+
+Inputless step that re-groups mapfile so there is one group per band. 
+
+#### First low-res imaging - wsclean_low1
+
+After the high-res data have been subtracted, the low-res model should be calculated and subtracted. To acquire one, similar procedure as for the high-res ones should be re-created. All the inputs are analogous as for the high-res run.
+
+
+
+
+
+
+
 
 
 
