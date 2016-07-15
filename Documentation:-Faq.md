@@ -1,10 +1,35 @@
 # prefactor FAQ #
 
+#### Missing Feature
+**There is a feature that you would like to have, but isn't implemented in prefactor (yet).**
 
-#### BLAS Core affinity
-**Your pipeline runs slow. All NDPPP-/BBS-/whatever- processes use only little CPU time and only one core of the node is busy.**  
-On clusters like CEP-3 the OpenBLAS library is built with threading affinity. This means that by default the different processes all try to use the same core(s). The ''use LofIm'' and ''use Lofar'' scripts set an environment variable that disables this threading affinity, but if the ''pipeline.cfg'' file does not have the ''[remote]'' section included, then this environment variable is not forwarded to the processes that are started by the pipeline.  
-So please set the ''[remote]'' section in your ''pipeline.cfg''.
+The reason for this is that you didn't implement it! Everybody can contribute to prefactor: get a GitHub account, 
+[fork](https://help.github.com/articles/fork-a-repo/) the prefactor repository, implement your feature, and issue a [pull request](https://help.github.com/articles/using-pull-requests/). All this can be done without any special permissions from anyone. But it is usually a good idea to either start a new issue on the prefactor issues list or use an existing one to let everyone know what you are working on.
+
+#### "PipelineStep_*" missing
+**Your pipeline run fails like that:**
+
+    2016-02-04 13:33:56 ERROR   genericpipeline: *******************************************  
+    2016-02-04 13:33:56 ERROR   genericpipeline: Failed pipeline run: Pre-Facet-Cal  
+    2016-02-04 13:33:56 ERROR   genericpipeline: Detailed exception information:  
+    2016-02-04 13:33:56 ERROR   genericpipeline: <type 'exceptions.ImportError'>  
+    2016-02-04 13:33:56 ERROR   genericpipeline: No module named PipelineStep_createMapfile  
+    2016-02-04 13:33:56 ERROR   genericpipeline: *******************************************  
+
+(The exact name of the missing module varies.) You are probably missing one of the entries in the `recipe_directories` setting in your `pipeline.cfg`, or one of those entries doesn't work. Make sure both entries point to the correct directories, and that the missing module can be found in the `plugins` subdirectory of one of those two entries. Check the [[Installation & Setup|documentation:-installation]] page for the description on how to set up the `pipeline.cfg`.
+
+
+#### Invalid value for ExecField executable
+**Your pipeline run fails like that:**
+
+    2016-04-25 15:53:23 ERROR   genericpipeline: *******************************************
+    2016-04-25 15:53:23 ERROR   genericpipeline: Failed pipeline run: Initial-Subtract
+    2016-04-25 15:53:23 ERROR   genericpipeline: Detailed exception information:
+    2016-04-25 15:53:23 ERROR   genericpipeline: <type 'exceptions.TypeError'>
+    2016-04-25 15:53:23 ERROR   genericpipeline: /homea/htb00/htb001/prefactor/bin/InitSubtract_sort_and_compute.py is an invalid value for ExecField executable
+    2016-04-25 15:53:23 ERROR   genericpipeline: *******************************************
+
+The given path points to a file that either doesn't exist or that does not have the execute flag set on the file system ("`chmod +x`"). Usually this affects executables that are defined in the pipeline parset. So make sure that the variables in the pipeline parset point to the right files, and check if the execute flag is set. 
 
 
 #### KeyError 'mapfile'
@@ -21,19 +46,6 @@ That happens when one step didn't generate a mapfile. Usually that means that th
 (Note: `ls -d *_input_path/*_input_pattern` should find your data.)
 
 
-#### "PipelineStep_*" missing
-**Your pipeline run fails like that:**
-
-    2016-02-04 13:33:56 ERROR   genericpipeline: *******************************************  
-    2016-02-04 13:33:56 ERROR   genericpipeline: Failed pipeline run: Pre-Facet-Cal  
-    2016-02-04 13:33:56 ERROR   genericpipeline: Detailed exception information:  
-    2016-02-04 13:33:56 ERROR   genericpipeline: <type 'exceptions.ImportError'>  
-    2016-02-04 13:33:56 ERROR   genericpipeline: No module named PipelineStep_createMapfile  
-    2016-02-04 13:33:56 ERROR   genericpipeline: *******************************************  
-
-(The exact name of the missing module varies.) You are probably missing one of the entries in the `recipe_directories` setting in your `pipeline.cfg`, or one of those entries doesn't work. Make sure both entries point to the correct directories, and that the missing module can be found in the `plugins` subdirectory of one of those two entries. Check the [[Installation & Setup|documentation:-installation]] page for the description on how to set up the `pipeline.cfg`.
-
-
 #### Missing "h5imp_cal_losoto.h5"
 **Your pipeline run fails with an "''executable_args failed''" error and in the logfile you can find something like:**
 
@@ -44,19 +56,6 @@ That happens when one step didn't generate a mapfile. Usually that means that th
 
 That was caused by a bug in an old version of the genericpipeline. Update the software, make sure you use the new version of the software when starting the pipeline, and check the pathes in ''pipeline.cfg'' that they use the new version!
 
-
-#### Invalid value for ExecField executable
-**Your pipeline run fails like that:**
-
-    2016-04-25 15:53:23 ERROR   genericpipeline: *******************************************
-    2016-04-25 15:53:23 ERROR   genericpipeline: Failed pipeline run: Initial-Subtract
-    2016-04-25 15:53:23 ERROR   genericpipeline: Detailed exception information:
-    2016-04-25 15:53:23 ERROR   genericpipeline: <type 'exceptions.TypeError'>
-    2016-04-25 15:53:23 ERROR   genericpipeline: /homea/htb00/htb001/prefactor/bin/InitSubtract_sort_and_compute.py is an invalid value for ExecField executable
-    2016-04-25 15:53:23 ERROR   genericpipeline: *******************************************
-
-The given path points to a file that either doesn't exist or that does not have the execute flag set on the file system ("`chmod +x`"). Usually this affects executables that are defined in the pipeline parset. So make sure that the variables in the pipeline parset point to the right files, and check if the execute flag is set. 
-
 #### Random Error with `{{ <variable_name> }}`
 **Your pipeline run fails with a random error** and somewhere in the log the string `{{ <variable_name> }}` shows up.  
 E.g: `ERROR   genericpipeline: {{ msss_find_data_script }} is an invalid value for ExecField executable` or:
@@ -64,4 +63,11 @@ E.g: `ERROR   genericpipeline: {{ msss_find_data_script }} is an invalid value f
     ERROR   genericpipeline.executable_args: Remote process python /homea/htb00/htb003/lofar_jureca_2-15/lib/python2.7/site-packages/lofarpipe/recipes/nodes/python_plugin.py ['{{ field_name }}', [...]
 
 You probably removed the "!" from the lines where the variables are defined. These are not remark tags, they are signs that tell the pipeline engine that this is a variable definition.
+
+
+#### BLAS Core affinity
+**Your pipeline runs slow. All NDPPP-/BBS-/whatever- processes use only little CPU time and only one core of the node is busy.**  
+On clusters like CEP-3 the OpenBLAS library is built with threading affinity. This means that by default the different processes all try to use the same core(s). The ''use LofIm'' and ''use Lofar'' scripts set an environment variable that disables this threading affinity, but if the ''pipeline.cfg'' file does not have the ''[remote]'' section included, then this environment variable is not forwarded to the processes that are started by the pipeline.  
+So please set the ''[remote]'' section in your ''pipeline.cfg''.
+
 
