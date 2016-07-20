@@ -1,6 +1,6 @@
 # Upcoming releases
 
-**Last updated on: 8.7.2016**
+**Last updated on: 20.7.2016**
 
 ### Version 2.0
 
@@ -12,9 +12,9 @@
 
 ### to be implemented for Version 2.
 
-- phase solving for the target done in NDPPP [#60](https://github.com/lofar-astron/prefactor/issues/60)
-- A-team prediction done in NDPPP [#57](https://github.com/lofar-astron/prefactor/issues/57)
-- baseline dependent averaging in initsubtract [#62](https://github.com/lofar-astron/prefactor/issues/62)
+- phase solving for the target done in NDPPP [#60](https://github.com/lofar-astron/prefactor/issues/60 ) (**Implemented, needs to be tested!**)
+- A-team prediction done in NDPPP [#57](https://github.com/lofar-astron/prefactor/issues/57) (**Implemented, needs to be tested!**)
+- baseline dependent averaging in initsubtract [#62](https://github.com/lofar-astron/prefactor/issues/62) 
 
 ### Version 3.0
 
