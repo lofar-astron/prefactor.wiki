@@ -70,4 +70,7 @@ You probably removed the "!" from the lines where the variables are defined. The
 On clusters like CEP-3 the OpenBLAS library is built with threading affinity. This means that by default the different processes all try to use the same core(s). The ''use LofIm'' and ''use Lofar'' scripts set an environment variable that disables this threading affinity, but if the ''pipeline.cfg'' file does not have the ''[remote]'' section included, then this environment variable is not forwarded to the processes that are started by the pipeline.  
 So please set the ''[remote]'' section in your ''pipeline.cfg''.
 
+#### My pipeline crashes and I cannot find the problem here
+**Your problem is not listed here.**  
+Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).
 
