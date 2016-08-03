@@ -1,4 +1,4 @@
-# prefactor FAQ #
+# prefactor Frequently Asked Questions #
 
 #### Missing Feature
 **There is a feature that you would like to have, but isn't implemented in prefactor (yet).**
@@ -64,13 +64,21 @@ E.g: `ERROR   genericpipeline: {{ msss_find_data_script }} is an invalid value f
 
 You probably removed the "!" from the lines where the variables are defined. These are not remark tags, they are signs that tell the pipeline engine that this is a variable definition.
 
+#### My pipeline crashes and I cannot find the problem here
+**Your problem is not listed here.**  
+Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).
+
+# Not-so-frequently Asked Questions #
+(Which still may be of interest to someone sometime.)
 
 #### BLAS Core affinity
 **Your pipeline runs slow. All NDPPP-/BBS-/whatever- processes use only little CPU time and only one core of the node is busy.**  
 On clusters like CEP-3 the OpenBLAS library is built with threading affinity. This means that by default the different processes all try to use the same core(s). The ''use LofIm'' and ''use Lofar'' scripts set an environment variable that disables this threading affinity, but if the ''pipeline.cfg'' file does not have the ''[remote]'' section included, then this environment variable is not forwarded to the processes that are started by the pipeline.  
 So please set the ''[remote]'' section in your ''pipeline.cfg''.
 
-#### My pipeline crashes and I cannot find the problem here
-**Your problem is not listed here.**  
-Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).
+#### Low `maxproc` value
+**Your pipeline fails with `<class 'lofarpipe.support.lofarexceptions.PipelineRecipeFailed'>` and when digging through the logfile you find:**
 
+`struct.error: unpack requires a string argument of length 4`
+
+Check your `maxproc` limit (with the command `ulimit -a` (on bash) or `limit` (on (t)csh)). If it is less than 10000 then useful pipeline runs are next to impossible, common values are around 50000. If needed, ask your local sysadmin for help increasing the `maxproc` limit. **Explanation:** The pipeline framework starts many threads that don't really do much. And on Linux machines each thread counts towards the `maxproc` limit. So if that limit is too low then parts of the pipeline cannot get started.
