@@ -20,6 +20,12 @@ Add the section [remote] to the configuration file:
      [remote]
      method = local
      max_per_node = 10 (is a reasonable value on CEP3)
+
+Modify the [logging] section to:
+
+     [logging]
+     log_file = %(runtime_directory)s/%(job_name)s/logs/%(start_time)s/pipeline.log
+     xml_stat_file = %(runtime_directory)s/%(job_name)s/logs/%(start_time)s/statistics.xml
      
 Initialize the LOFAR software and the basic packages needed:
 
