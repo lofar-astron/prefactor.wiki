@@ -68,6 +68,13 @@ You probably removed the "!" from the lines where the variables are defined. The
 **Your problem is not listed here.**  
 Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).
 
+#### "DEPRECATED" and log4cplus errors
+The log might contain errors about deprecation and log4cplus errors. These can be ignored. Examples of these errors:
+
+    ERROR   node.lc02.calibrate_stand_alone.SB099_uv.MS.ndppp_prep_cal: support.utilities.spawn_process is DEPRECATED. Please use support.subprocessgroup.SubProcessGroup
+
+    WARNING node.lc02.calibrate_stand_alone.SB092_uv.MS.ndppp_prep_cal: /data/software/LOFAR/bin/makesourcedb stderr: log4cplus:WARN Property configuration file "makesourcedb.log_prop" not found.
+
 # Not-so-frequently Asked Questions #
 (Which still may be of interest to someone sometime.)
 
