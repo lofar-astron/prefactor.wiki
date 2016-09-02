@@ -43,7 +43,7 @@ The given path points to a file that either doesn't exist or that does not have 
     2016-02-07 14:48:58 ERROR   genericpipeline: *******************************************  
 
 That happens when one step didn't generate a mapfile. Usually that means that the pipeline was looking for its input data, but couldn't find any files that match. Please check your `*_input_path` and `*_input_pattern` in the parset file!  
-(Note: `ls -d *_input_path/*_input_pattern` should find your data.)
+(Note: The only special character allowed in the pattern is `"*"`. With that limitation `ls -d *_input_path/*_input_pattern` should find your data.)
 
 
 #### Missing "h5imp_cal_losoto.h5"
