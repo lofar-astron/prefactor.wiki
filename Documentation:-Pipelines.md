@@ -13,7 +13,7 @@ Since version 2 this is split into two parsets: one for processing the calibrato
 
 ##### Pre-Facet-Cal.parset
 
-For those that want to run both parts together there is a parset for a pipeline that calls both parts in turn. For normal users this is deprecated because it is recommended to inspect the results of the calibrator part of the pipeline - and possibly re-run this part if needed.
+For those that want to run both parts together there is a parset for a pipeline that calls both parts in turn. For normal users this is **deprecated** because it is recommended to inspect the results of the calibrator part of the pipeline - and possibly re-run this part if needed.
 
 ##### Pre-Facet-Calibrator.parset
 
@@ -32,10 +32,24 @@ The Initial-Subtract pipeline picks up where the Pre-Facet-Cal ends. The target 
 This pipeline currently exist in two versions:
 
 - `Initial-Subtract.parset` Which images each 2 MHz band separately
-- `Initial-Subtract-Deep.parset` (only in the [[deepimage|https://github.com/lofar-astron/prefactor/tree/deepimage]] branch) Which uses WSClean to make a combined image of all data to get deeper images but which is less computationally efficient.
+- `Initial-Subtract-Deep.parset` Which uses WSClean to make a combined image of all data to get deeper images but which is less computationally efficient.
 
 It is planned to make the latter more flexible so that both behaviours can be obtained just with different parameter settings.
 
 The pipeline is explained in more detail in [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
 
+## Deprecated Pipelines
+
+There are some experimental outdated pipeline parsets in prefactor. Use them at your own risk!
+
+### Experimental Pipelines
+* Pre-Facet-Calibrator-RawSingle.parset : A version of a pre-facet calibrator pipeline to work on raw (non NDPPP'ed) data
+* Pre-Facet-Calibrator-RawCombine.parset : A version of a pre-facet calibrator pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step.
+* Simple-Selfcal.parset : As the name says, an experimental selfcal pipeline.
+
+### Outdated Pipelines
+
+The following pipelines were not yet deleted because no updated version for the target part exists up to now:
+* Pre-Facet-Cal-RawData-Single.parset : Old version of a pre-facet pipeline to work on raw (non NDPPP'ed) data
+* Pre-Facet-Cal-RawData-PreAvg.parset : Old version of a pre-facet pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step. 
 
