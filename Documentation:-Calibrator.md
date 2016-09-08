@@ -12,7 +12,7 @@ Before calibration can be started, it is necessary to alter some parameters in t
 * `avg_freqstep ` - averaging step in frequency. Usually this should be set so that the data gets averaged to 4 ch/SB frequency resolution.
 * `cal_input_path` - path to a place where all calibrator measurement sets are stored
 * `cal_input_pattern` - common pattern for the calibrator measurement sets
-* `calibrator_skymodel`  - path to the skymodel for the calibrator
+* `calibrator_path_skymodel`  - **Either** the path to the skymodel file for the calibrator **or** the path to the directory where the skymodel files are. In the latter case the pipeline will (try to) pick the right skymodel.
 * `inspection_directory` - path to the directory where all the diagnostic plots will be saved
 * `cal_values_directory` - path to a directory where the pipeline will store calibration values
 * `flag_baselines` - NDPPP-style pattern for baselines which should be flagged.
@@ -21,6 +21,7 @@ Before calibration can be started, it is necessary to alter some parameters in t
 The second group of parameters is generally machine-dependent and theoretically does not need to be revised if another observation is to be processed. These are paths to the scripts that come as a part of the github package, maximum allowed simultaneous instances of Therefore, it is useful to alter these parameters only once and keep such parset as a template. The complete list is:
 
 * `calib_cal_parset` - path to the calibcal parset, that comes with prefactor
+* `find_skymodel_cal_auto` - path to the script that (tries to) automatically selects the calibrator skymodel
 * `losoto_importer`  - path to the losoto importer script, that comes with prefactor
 * `fitclock_script` - path to the clock/TEC fitting script, that comes with prefactor
 * `fitamps_script`  - path to the amplitude fitting script, that comes with prefactor
