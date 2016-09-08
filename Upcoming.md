@@ -1,4 +1,4 @@
-# Upcoming releases
+# Upcoming releases / ToDo List
 
 **Last updated on: 8.9.2016**
 
@@ -26,3 +26,8 @@
 
 - peeling script [#51](https://github.com/lofar-astron/prefactor/issues/51)
 - installation / setup script [#55](https://github.com/lofar-astron/prefactor/issues/55) 
+- Write script for automatic flagging on the calibrator and the in the pipeline rerunning of the calibrator after this flagging
+- Collect phase calibration solutions and fit to these and apply the fits in the target data (Reinout has script).
+
+### Items to be tested:
+- Check if clock-TEC separation is done better in LoSoTo than in the scripts.
