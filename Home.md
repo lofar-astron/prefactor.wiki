@@ -3,14 +3,18 @@
 **prefactor** consists of parsets for the [genericpipeline](http://www.astron.nl/citt/genericpipeline) that do the first calibration of LOFAR data. Originally in order to prepare said data for the [Factor](https://github.com/lofar-astron/factor) facet calibration, but also useful if you don't plan to run Factor.
 
 It includes:
+  * applying Ionospheric RM corrections with [RMextract](https://github.com/maaijke/RMextract)
   * clock-TEC separation with transfer of clock from the calibrator to the target
   * some flagging and averaging of amplitude solutions
+  * grouping of subbands by actual frequency
+  * speed and disk usage improvements by optimized usage of NDPPP
+  * (optional) wide-band cleaning in Initial-Subtract 
   * diagnostic plots
-  * ionospheric RM correction with RMextract
-  * documentation in the coockbook and on these wiki pages
+  * documentation in the cookbook and on these wiki pages
 
-The documentation below is work in progress! It will focus on version 2 of prefactor.  
-The "old" documentation can be found at: <http://www.lofar.org/operations/doku.php?id=public:user_software:prefactor>
+The documentation below is work in progress! It focuses on version 2 of prefactor, which is currently in beta testing. 
+
+**Feel free to help by adding to the documentation!**
 
 ## Documentation
 1. [[Installation & Setup|documentation:-installation]]
