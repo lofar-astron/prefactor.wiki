@@ -27,4 +27,3 @@ The "old" documentation can be found at: <http://www.lofar.org/operations/doku.p
 ## Development
 
 - [[Upcoming Releases|upcoming]]
-- [[ToDo List|todo]]
