@@ -66,7 +66,7 @@ You probably removed the "!" from the lines where the variables are defined. The
 
 #### My pipeline crashes and I cannot find the problem here
 **Your problem is not listed here.**  
-Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).
+Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues). Please make sure that the pipeline was run with debug output switched on, and please don't e-mail logfiles to the authors they tend to clog the inbox.
 
 #### "DEPRECATED" and log4cplus errors
 The log might contain errors about deprecation and log4cplus errors. These can be ignored. Examples of these errors:
