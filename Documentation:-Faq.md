@@ -20,7 +20,7 @@ The reason for this is that you didn't implement it! Everybody can contribute to
 
 
 #### Invalid value for ExecField executable
-**Your pipeline run fails like that:**
+**Your pipeline run fails like that:**  
 
     2016-04-25 15:53:23 ERROR   genericpipeline: *******************************************
     2016-04-25 15:53:23 ERROR   genericpipeline: Failed pipeline run: Initial-Subtract
@@ -48,10 +48,8 @@ That happens when one step didn't generate a mapfile. Usually that means that th
 #### Out of Memory
 **You pipeline runs out of memory, you either find error messages about that in the log-file, or you can see (with `top` or so) your machine running out of memory.**
 
-With the parameters `num_proc_per_node`, `num_proc_per_node_limit`, and `max_dppp_threads` you can control how many processes are started in parallel and how many threads NDPPP may use. Those values affect how much memory per node the pipeline needs in total. I usually start a test run of the pipeline and check with `top` how much memory the processes need, then I can adjust the parameters accordingly. 
-
-If BBS needs an unreasonable about of memory, then check the averaging: too little averaging means that BBS needs to solve for many parameters and thus needs more memory.
-
+With the parameters `num_proc_per_node`, `num_proc_per_node_limit`, and `max_dppp_threads` you can control how many processes are started in parallel and how many threads NDPPP may use. Those values affect how much memory per node the pipeline needs in total. I usually start a test run of the pipeline and check with `top` how much memory the processes need, then I can adjust the parameters accordingly.  
+If BBS needs an unreasonable about of memory, then check the averaging: too little averaging means that BBS needs to solve for many parameters and thus needs more memory.  
 And of course it is possible that one of the processes has a memory leak, and will eat up memory over time. In this case report that as an "issue" see: [Getting help with errors](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#getting-help-with-errors).
 
 #### Missing "h5imp_cal_losoto.h5"
