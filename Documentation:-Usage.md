@@ -95,7 +95,8 @@ If you identify the problem and it does not affect the products that have been a
 
 ### Getting help with errors
 
-If you cannot find the problem of a pipeline crash, then make sure that you ran the pipeline with debug-output on (`-d` option, re-run the pipeline if necessary!), put the log-file somewhere where it is accessible for the supporters, and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).
+If you cannot find the problem of a pipeline crash, then make sure that you ran the pipeline with debug-output on (`-d` option, re-run the pipeline if necessary!), put the log-file somewhere where it is accessible for the supporters, and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).  
+Do **not** send the logfile to one of the authors without being explicitly asked to!
 
 ### Re-running parts of the pipeline
 
