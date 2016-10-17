@@ -14,7 +14,7 @@ Since version 2 this is split into two parsets: one for processing the calibrato
 ##### Pre-Facet-Cal.parset
 
 For those that want to run both parts together there is a parset for a pipeline that calls both parts in turn. For normal users this is **deprecated** because it is recommended to inspect the results of the calibrator part of the pipeline - and possibly re-run this part if needed.  
-There are a couple of bugs in the latest release of the genericpipeline, that prevent this parset from working properly. See [LOFAR-issue 10003](https://support.astron.nl/lofar_issuetracker/issues/10003) for more infromation. (Or here: [#99](https://github.com/lofar-astron/prefactor/issues/99))
+There are a couple of bugs in the latest release of the genericpipeline, that prevent this parset from working properly. See [LOFAR-issue 10003](https://support.astron.nl/lofar_issuetracker/issues/10003) for more information. (Or here: [#99](https://github.com/lofar-astron/prefactor/issues/99))
 
 ##### Pre-Facet-Calibrator.parset
 
