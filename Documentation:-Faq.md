@@ -70,6 +70,11 @@ E.g: `ERROR   genericpipeline: {{ msss_find_data_script }} is an invalid value f
 
 You probably removed the "!" from the lines where the variables are defined. These are not remark tags, they are signs that tell the pipeline engine that this is a variable definition.
 
+#### Key <> double defined
+**You try to run** `Pre-Facet-Cal.parset` **and it fails with an error message like:** `add: Key ! avg_timestep double defined?`  
+
+There are a couple of bugs in the current release (at least up to LOFAR version 2.17.6) of the genericpipeline, that prevent the `Pre-Facet-Cal.parset` from working properly. See [LOFAR-issue 10003](https://support.astron.nl/lofar_issuetracker/issues/10003) or [prefactor issue #99](https://github.com/lofar-astron/prefactor/issues/99) for more information.
+
 #### My pipeline crashes and I cannot find the problem here
 **Your problem is not listed here.**  
 Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues). Please make sure that the pipeline was run with debug output switched on, and please don't e-mail logfiles to the authors: they tend to clog the inbox.
