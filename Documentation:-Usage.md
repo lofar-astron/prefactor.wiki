@@ -104,5 +104,5 @@ You can fully re-run a pipeline by deleting the runtime- and working-directories
 
 To re-run parts of the pipeline that were (allegedly) already executed successfully, you need to modify the `statefile` of the pipeline. To do this there is a `statefile_manipulation.py` script as part of prefactor:
 
-    python prefactor/bin/statefile_manipulation.py My_prefactor_calibrator/statefile
+    python prefactor/bin/statefile_manipulation.py My_Workdir/My_calibrator_job/statefile
 
