@@ -12,7 +12,7 @@ It includes:
   * diagnostic plots
   * documentation in the cookbook and on these wiki pages
 
-The documentation below is work in progress! It focuses on version 2 of prefactor, which is currently in beta testing. 
+The documentation below is work in progress! It focuses on version 2 of prefactor, which is the latest release.
 
 **Feel free to help by adding to the documentation!**
 
