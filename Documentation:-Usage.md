@@ -106,3 +106,4 @@ To re-run parts of the pipeline that were (allegedly) already executed successfu
 
     python prefactor/bin/statefile_manipulation.py My_Workdir/My_calibrator_job/statefile
 
+If you then run the pipeline again, it will start at the step that you removed with the statefile manipulation tool.
