@@ -2,7 +2,7 @@
 
 **Last updated on: 18.10.2016**
 
-### Version 2.0 / current master branch
+### Version 2.0 
 
 - handling of non-continuous frequency coverage
 - correction of ionospheric Faraday rotation with [RMextract](https://github.com/maaijke/RMextract/tree/master/RMextract)
@@ -14,6 +14,10 @@
 - baseline dependent averaging in initsubtract [#62](https://github.com/lofar-astron/prefactor/issues/62) 
 - automatic generation of TGSS skymodel
 - automatic selection of calibrator skymodel
+
+### current master branch
+
+Nothing new yet. Version 2.0 was just released.
 
 ### Version 3.0
 
