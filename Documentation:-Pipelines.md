@@ -41,16 +41,13 @@ The pipeline is explained in more detail in [[The Initial-Subtract Pipeline|docu
 
 ## Deprecated Pipelines
 
-There are some experimental outdated pipeline parsets in prefactor. Use them at your own risk!
+There are some experimental pipeline parsets in prefactor. Use them at your own risk!
 
 ### Experimental Pipelines
 * Pre-Facet-Calibrator-RawSingle.parset : A version of a pre-facet calibrator pipeline to work on raw (non NDPPP'ed) data
-* Pre-Facet-Calibrator-RawCombine.parset : A version of a pre-facet calibrator pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step.
+* Pre-Facet-Calibrator-RawCombine.parset : A version of a pre-facet calibrator pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step. (To reduce the number of files on systems where this is a problem, e.g. JURECA.)
+* Pre-Facet-Target-RawSingle.parset : A version of a pre-facet target pipeline to work on raw (non NDPPP'ed) data
+* Pre-Facet-Target-RawCombine.parset : A version of a pre-facet target pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step.
 * Simple-Selfcal.parset : As the name says, an experimental selfcal pipeline.
 
-### Outdated Pipelines
-
-The following pipelines were not yet deleted because no updated version for the target part exists up to now:
-* Pre-Facet-Cal-RawData-Single.parset : Old version of a pre-facet pipeline to work on raw (non NDPPP'ed) data
-* Pre-Facet-Cal-RawData-PreAvg.parset : Old version of a pre-facet pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step. 
 
