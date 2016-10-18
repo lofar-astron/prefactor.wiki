@@ -22,6 +22,7 @@ The documentation below is work in progress! It focuses on version 2 of prefacto
 1. [[The prefactor Pipelines|documentation:-pipelines]]
   1. [[The Calibrator Pipeline|documentation:-calibrator]]
     1. [[Checking the Diagnostic Plots of the Calibrator Pipeline|documentation:-cal-diagnostic-plots]]
+    1. [[Flagging Bad Solutions|documentation:-cal-flagging]]
   1. [[The Target Pipeline|documentation:-target]]
   1. [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
 1. [[Tutorial: Running prefactor|documentation:-Tutorial]]
