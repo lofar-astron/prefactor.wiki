@@ -1,6 +1,6 @@
 # Upcoming releases / ToDo List
 
-**Last updated on: 8.9.2016**
+**Last updated on: 18.10.2016**
 
 ### Version 2.0 / current master branch
 
@@ -19,8 +19,8 @@
 
 - more efficient use of RMextract [#61](https://github.com/lofar-astron/prefactor/issues/61)
 - more flexibility for deep cleaning [#56](https://github.com/lofar-astron/prefactor/issues/56)
-- better handling of the A-team, (more selective clipping, dumb-smart demixing, or whatever) [#57](https://github.com/lofar-astron/prefactor/issues/57)
 - full removal of flagged stations [#15](https://github.com/lofar-astron/prefactor/issues/15)
+- better handling of the amplitudes [#35](https://github.com/lofar-astron/prefactor/issues/35) 
 
 ### Unscheduled 
 
@@ -28,6 +28,7 @@
 - installation / setup script [#55](https://github.com/lofar-astron/prefactor/issues/55) 
 - Write script for automatic flagging on the calibrator and the in the pipeline rerunning of the calibrator after this flagging
 - Collect phase calibration solutions and fit to these and apply the fits in the target data (Reinout has script).
+- better handling of the A-team, (more selective clipping, dumb-smart demixing, or whatever) [#57](https://github.com/lofar-astron/prefactor/issues/57)
 
 ### Items to be tested:
 - Check if clock-TEC separation is done better in LoSoTo than in the scripts.
