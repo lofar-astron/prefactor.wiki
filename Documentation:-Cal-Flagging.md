@@ -11,11 +11,11 @@ Below is one example of a plot with bad amplitude solutions. Here there are spik
 In order to make the identification of the bad subbands easier prefactor writes out the pre-filtered amplitudes from
 before the Savitzky–Golay filter is applied into a text file `caldata_transfer_amplitude_array.txt`. () If you just want to figure out the number of a bad subband, then you can plot all solutions with gnuplot into one plot with:
 
-> gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:4 
+    gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:4 
 
 for the X amplitudes and:
 
-> gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:5 
+    gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:5 
 
 for the Y amplitudes. You'll get a plot like the one below on the left. You can use gnuplot to zoom in on the bad subbands, which will give you a plot like the one below on the right.
 
@@ -31,11 +31,11 @@ There are two ways to remove the bad subbands from the amplitude solutions.
 
 **The not so simple way** is to tell the amplitude processing script to ignore the bad subbands. To do this you need to look in the pipeline parset for the line:
 
-> ampl.control.arguments        = [h5gvds,caldata_transfer,4,""]
+    ampl.control.arguments        = [h5gvds,caldata_transfer,4,""]
 
 and add the numbers as a semicolon-sperated list in the double-quotes, e.g.:
 
-> ampl.control.arguments        = [h5gvds,caldata_transfer,4,"321;322"]
+    ampl.control.arguments        = [h5gvds,caldata_transfer,4,"321;322"]
 
 Then you can re-run the parts of the pipline from the `ampl` step onwards, e.g. by using the statefile manipulation tool as described in: [Re-running parts of the pipeline](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#re-running-parts-of-the-pipeline)
 
