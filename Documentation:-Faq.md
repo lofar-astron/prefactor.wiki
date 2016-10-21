@@ -15,6 +15,7 @@
 - [Not-so-frequently Asked Questions](#not-so-frequently-asked-questions)
   - [BLAS Core affinity](#blas-core-affinity)
   - [Low `maxproc` value](#low--maxproc--value)
+  - [Why can the GitHub Wiki not automatically generate a Table of Contents](#why-can-the-github-wiki-not-automatically-generate-a-table-of-contents)
 
 # Frequently Asked Questions
 
@@ -118,3 +119,7 @@ So please set the ''[remote]'' section in your ''pipeline.cfg''.
 `struct.error: unpack requires a string argument of length 4`
 
 Check your `maxproc` limit (with the command `ulimit -a` (on bash) or `limit` (on (t)csh)). If it is less than 10000 then useful pipeline runs are next to impossible, common values are around 50000. If needed, ask your local sysadmin for help increasing the `maxproc` limit. **Explanation:** The pipeline framework starts many threads that don't really do much. And on Linux machines each thread counts towards the `maxproc` limit. So if that limit is too low then parts of the pipeline cannot get started.
+
+#### Why can the GitHub Wiki not automatically generate a Table of Contents
+
+I don't know, but doing it from hand sucks.
