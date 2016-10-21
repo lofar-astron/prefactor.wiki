@@ -9,7 +9,7 @@ Below is one example of a plot with bad amplitude solutions. Here there are spik
 ### Finding the Bad Subbands
 
 In order to make the identification of the bad subbands easier prefactor writes out the pre-filtered amplitudes from
-before the Savitzky–Golay filter is applied into a text file `caldata_transfer_amplitude_array.txt`. If you just want to figure out the number of a bad subband, then you can plot all solutions with gnuplot into one plot with:
+before the Savitzky–Golay filter is applied into a text file `caldata_transfer_amplitude_array.txt`. (See [notes](#notes) if you cannot find it.) If you just want to figure out the number of a bad subband, then you can plot all solutions with gnuplot into one plot with:
 
     gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:4 
 
@@ -42,7 +42,7 @@ Then you can re-run the parts of the pipline from the `ampl` step onwards, e.g. 
 ### Notes:
 - If you use an older version of prefactor that doesn't copy that file into the inspections directory, then look in the work-directory of the prefactor run. If its also not in there, then you have to re-run a more recent version of prefactor.
 - If you do not observe consecutive subbands or if you did not start processing at `SB000`, then the subband-numbers in the text-file are not the same numbers as the names of the measurement-sets. In that case some searching around is needed to find the bad subbands.
-- If you are using the `Pre-Facet-Cal.parset`, then the "not so simple way" of flagging only works of you map a copy of the `Pre-Facet-Calibrator.parset`, add the subbands to be flagged there, and reference this from the "master" parset.
+- If you are using the `Pre-Facet-Cal.parset`, then the "not so simple way" of flagging only works of you make a copy of the `Pre-Facet-Calibrator.parset`, add the subbands to be flagged there, and reference this from the "master" parset.
 - Yes, the handling of the amplitudes is a bit of a mess. Help improving prefactor by cleaning that up.
 
 ## Bad Phase Solutions
