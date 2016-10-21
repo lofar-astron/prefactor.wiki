@@ -1,7 +1,7 @@
 # prefactor FAQ #
 
 ## Table of Contents
-- [Frequently Asked Questions](#frequently-asked-questions)
+- **Frequently Asked Questions**
   - [Missing Feature](#missing-feature)
   - ["PipelineStep_*" missing](#pipelinestep_-missing)
   - [Invalid value for ExecField executable](#invalid-value-for-execfield-executable)
@@ -12,7 +12,7 @@
   - [Key <> double defined](#key--double-defined)
   - [My pipeline crashes and I cannot find the problem here](#my-pipeline-crashes-and-i-cannot-find-the-problem-here)
   - ["DEPRECATED" and log4cplus errors](#deprecated-and-log4cplus-errors)
-- [Not-so-frequently Asked Questions](#not-so-frequently-asked-questions)
+- **Not-so-frequently Asked Questions**
   - [BLAS Core affinity](#blas-core-affinity)
   - [Low `maxproc` value](#low-maxproc-value)
   - [Why can the GitHub Wiki not automatically generate a Table of Contents](#why-can-the-github-wiki-not-automatically-generate-a-table-of-contents)
