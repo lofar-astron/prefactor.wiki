@@ -6,7 +6,7 @@
   - ["PipelineStep_*" missing](#pipelinestep_-missing)
   - [Invalid value for ExecField executable](#invalid-value-for-execfield-executable)
   - [KeyError 'mapfile'](#keyerror-mapfile)
-  - [Out of Memory](out-of-memory)
+  - [Out of Memory](#out-of-memory)
   - [Missing "h5imp_cal_losoto.h5"](#missing-h5imp_cal_losotoh5)
   - [Random Error with `{{ <variable_name> }}`](#random-error-with--variable_name-)
   - [Key <> double defined](#key--double-defined)
@@ -14,7 +14,7 @@
   - ["DEPRECATED" and log4cplus errors](#deprecated-and-log4cplus-errors)
 - [Not-so-frequently Asked Questions](#not-so-frequently-asked-questions)
   - [BLAS Core affinity](#blas-core-affinity)
-  - [Low `maxproc` value](#low--maxproc--value)
+  - [Low `maxproc` value](#low-maxproc-value)
   - [Why can the GitHub Wiki not automatically generate a Table of Contents](#why-can-the-github-wiki-not-automatically-generate-a-table-of-contents)
 
 # Frequently Asked Questions
