@@ -9,7 +9,7 @@ Below is one example of a plot with bad amplitude solutions. Here there are spik
 ### Finding the Bad Subbands
 
 In order to make the identification of the bad subbands easier prefactor writes out the pre-filtered amplitudes from
-before the Savitzky–Golay filter is applied into a text file `caldata_transfer_amplitude_array.txt`. () If you just want to figure out the number of a bad subband, then you can plot all solutions with gnuplot into one plot with:
+before the Savitzky–Golay filter is applied into a text file `caldata_transfer_amplitude_array.txt`. If you just want to figure out the number of a bad subband, then you can plot all solutions with gnuplot into one plot with:
 
     gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:4 
 
