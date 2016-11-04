@@ -24,7 +24,7 @@ It is explained in more detail in [[The Calibrator Pipeline|documentation:-calib
 ##### Pre-Facet-Target.parset
 
 The pipeline parset to apply the gains to the target data and do the direction independent calibration is called `Pre-Facet-Target.parset`. In addition to the gain solutions from the calibrator it also applies ionospheric RM corrections from RMextract to the target data. It does no demixing, but flags data where strong A-Team contributions are predicted. It finishes with the direction-independent phase calibration of the data on a skymodel that has to be supplied by the user.  
-In order to apply the RM corrections it needs access to so-called _IONEX-files_ with data about the ionospheric electron content. These files can be downloaded from within the pipeline, or on machines where that is not possible (like [JURECA](http://www.fz-juelich.de/ias/jsc/EN/Expertise/Supercomputers/JURECA/JURECA_node.html) at the FZ Juelich) you can download the _IONEX-files_ with the tool `download_IONEX.py` that comes with prefactor.  
+In order to apply the RM corrections it needs access to so-called _IONEX-files_ with data about the ionospheric electron content. These files can be downloaded from within the pipeline, or on machines where that is not possible (like [JURECA](http://www.fz-juelich.de/ias/jsc/EN/Expertise/Supercomputers/JURECA/JURECA_node.html) at the FZ Juelich) you can download the _IONEX-files_ with the tool `download_IONEX.py` that comes with prefactor. More details in: [Download IONEX-files](https://github.com/lofar-astron/prefactor/wiki/documentation:-target#download-ionex-files)  
 It is explained in more detail in [[The Target Pipeline|documentation:-target]]
 
 ## Initial-Subtract
