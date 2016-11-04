@@ -4,6 +4,8 @@
 
 Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/documentation:-calibrator) has finished and the calibration results are good, then target processing can be started. The target pipeline is organised in a virtually same manner as the calibrator one. First of all, new variables have to be set.
 
+In order to apply the RM corrections it needs access to information about the ionospheric electron content. See [Download IONEX-files](#download-ionex-files) below.
+
 ## Setting up the parameters
 
 Similarly to the calibrator pipeline, there are two sections of variables. The first section consists of observation-specific parameters:
@@ -27,8 +29,8 @@ Similarly to the calibrator pipeline, there are two sections of variables. The f
 
 There is a subgroup of the parameters, that is connected to the RMExtract. These are:
 
-* `ionex_server` - address of the ionex server, or "`None`" to disable downloads. One server with useful data is: `ftp://ftp.unibe.ch/aiub/CODE/`
-* `ionex_prefix` - prefix of the ionex files, actual value depends on the server you are using. The server above gives "`CODG`"
+* `ionex_server` - address of the ionex server, or "`None`" to disable downloads. One server with useful data is: `ftp://ftp.unibe.ch/aiub/CODE/` See also [Download IONEX-files](#download-ionex-files) below.
+* `ionex_prefix` - prefix of the ionex files, actual value depends on the server you are using. The server above requires "`CODG`"
 * `ionex_path ` - path to a place were ionex files are/should be placed
 
 The theoretically fixed parameters begin with the paths section:
@@ -53,6 +55,17 @@ The theoretically fixed parameters begin with the paths section:
 
 If these parameters are set, the target pipeline can be started.
 
+## Download IONEX-files
+
+In order to apply the RM corrections it needs access to so-called **IONEX-files** with data about the ionospheric electron content. On machines that allow this you can set up the pipeline to download the files from
+within the pipeline, but it is recommended to download the **IONEX-files** before running the pipeline.
+
+To download the **IONEX-files** prefactor provides the `download_IONEX.py` script in the `bin` directory. If this is called with the same parameters as given in the pipeline parset it will automatically download the **IONEX-files** to the path where the pipeline will find it. Using the variable-names from the pipeline parset, the correct call is:
+```
+bin/download_IONEX.py --server {ionex_server} --prefix {ionex_prefix} --destination {ionex_path} {target_input_path}/{target_input_pattern}
+```
+(Well on machines that don't allow dowload from the compute nodes the `ionex_server` should be set to the actual value when calling `download_IONEX.py` and to `None` in the parset.)  
+**Note:** `ionex_server` and `ionex_prefix` must be matching values defined by the organization that provides the **IONEX-files**.  
 
 ## Description of the pipeline steps
 
