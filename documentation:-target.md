@@ -2,9 +2,25 @@
 
 **This is work in progress!!!**
 
-Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/documentation:-calibrator) has finished and the calibration results are good, then target processing can be started. The target pipeline is organised in a virtually same manner as the calibrator one. First of all, new variables have to be set.
+## General
 
-In order to apply the RM corrections it needs access to information about the ionospheric electron content. See [Download IONEX-files](#download-ionex-files) below.
+Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/documentation:-calibrator) has finished and the calibration results are good, then target processing can be started. The target pipeline is organised in virtually the same manner as the calibrator one. 
+
+Because the target data tends to be larger than the calibrator data it might be useful to process the data in
+several, separate pipeline runs. For interleaved data that is best done by processing one some of the scans at a time. For non-interleaved data one has to take care that all subbands that are to be concatenated in the same file(s) are processed in the same run. In both cases care has to be taken that the lowest-frequency MS in each run is the start of a group that should be concatenated. E.g. if in an interleaved observation in one scan "SB000" is missing, then process this together with another scan in which "SB000" is there. (Or use the new, experimental feature discussed in issue [#90](https://github.com/lofar-astron/prefactor/issues/90).)
+
+The pipeline does:
+
+1. create parmDBs with the RM correction from RMextract and the gain values from the calibrator observation for each input MS
+1. pre-process the input MSs which also applying the values from the parmDBs
+1. predict and flag the a-team contamination
+1. sort the MSs by time and frequency into groups that are to be concatenated
+1. concatenate the groups in frequency
+1. kick out MSs with too little unflagged data
+1. do phase-only calibration on the given skymodel
+1. create some diagnostic plots
+
+In order to apply the RM corrections it needs access to information about the ionospheric electron content. See [Download IONEX-files](#download-ionex-files) below. 
 
 ## Setting up the parameters
 
