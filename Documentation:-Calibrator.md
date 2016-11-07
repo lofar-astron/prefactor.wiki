@@ -2,7 +2,21 @@
 
 **This is work in progress!!!**
 
+## General
+
 The main goal of the calibrator pipeline is to prepare the instrument tables that will be later used to transfer solutions from the calibrator source. Calibrator pipeline produces also a number of diagnostic plots that should be reviewed in order to locate and fix calibration errors, or RFI-contaminated subbands. 
+
+For each observation you should process **all** the calibrator data at once together, because the Clock/TEC separation and flagging of bad amplitudes work better with the full bandwidth. For interleaved observations it is recommended to process all calibrator scans together because that makes it more likely that the final gain values (median in time) are not affected by bad data and it gives a good overview of the data quality and ionospheric situation in the diagnostic plots. 
+
+The pipeline does:
+
+1. pre-process the input MSs
+1. calibrate the pre-processed data with BBS (against an existing skymodel)
+1. collect all calibration values in a LoSoTo file
+1. do clock/TEC separation on the phases
+1. flag and filter the amplitudes
+1. determine the phase difference of the X- and Y-dipoles
+1. generate diagnostic plots
 
 ## Setting up the parameters
 
