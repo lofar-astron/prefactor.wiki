@@ -6,6 +6,7 @@
   * calibrator and target data have to match:
     * observed with the same selection of stations (**If calibrator and target observations have the same number of stations but different stations, then the pipeline will not fail but produce wrong results.**)
     * observed close enough in time that calibration values can be transferred
+    * If you have observations of different sources taken close together in time ("at the same night") with the same instrument setup, then it might be a good idea to process the calibrator observations from all of them together. (Or even not have a dedicated calibrator observation for each target.)
   * For each observation you should process **all** the calibrator data at once together. 
     * Clock/TEC separation and flagging of bad amplitudes work better with the full bandwidth.
     * If you process all calibrator scans of an interleaved observation together then you can get a good overview of the data quality and ionospheric situation from the diagnostic plots.
