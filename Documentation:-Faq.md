@@ -15,6 +15,7 @@
 - **Not-so-frequently Asked Questions**
   - [BLAS Core affinity](#blas-core-affinity)
   - [Low `maxproc` value](#low-maxproc-value)
+  - [Too many open files](too-many-open-files)
   - [Why can the GitHub Wiki not automatically generate a Table of Contents](#why-can-the-github-wiki-not-automatically-generate-a-table-of-contents)
 
 # Frequently Asked Questions
@@ -120,6 +121,11 @@ So please set the ''[remote]'' section in your ''pipeline.cfg''.
 
 Check your `maxproc` limit (with the command `ulimit -a` (on bash) or `limit` (on (t)csh)). If it is less than 10000 then useful pipeline runs are next to impossible, common values are around 50000. If needed, ask your local sysadmin for help increasing the `maxproc` limit. **Explanation:** The pipeline framework starts many threads that don't really do much. And on Linux machines each thread counts towards the `maxproc` limit. So if that limit is too low then parts of the pipeline cannot get started.
 
+#### Too many open files
+**Your pipeline fails with `Too many open files` somewhere in the logfile**
+
+Check your limit for the number of open files that you are allowed to have: on bash with the command `ulimit -a` (-> _open files_) or on (t)csh `limit` (-> _descriptors_). If possible, you can try to increase the value to the hard limit (check with `ulimit -Ha` or `limit -h`). Values lower than 4096 are problematic, but even that might be too low for some runs. If needed, ask your local sysadmin for help increasing the limit.  
+
 #### Why can the GitHub Wiki not automatically generate a Table of Contents
 
-I don't know, but doing it from hand sucks.
+I don't know, but doing it from hand is annoying.
