@@ -15,7 +15,7 @@
 - **Not-so-frequently Asked Questions**
   - [BLAS Core affinity](#blas-core-affinity)
   - [Low `maxproc` value](#low-maxproc-value)
-  - [Too many open files](too-many-open-files)
+  - [Too many open files](#too-many-open-files)
   - [Why can the GitHub Wiki not automatically generate a Table of Contents](#why-can-the-github-wiki-not-automatically-generate-a-table-of-contents)
 
 # Frequently Asked Questions
