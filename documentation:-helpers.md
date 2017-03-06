@@ -1,5 +1,7 @@
 # Helper Scripts 
 
+There are a number of smallish scripts in the `bin` sub-directory of prefactor that may be of use to some.
+
 ### `add_Station_Subband.py`
 
 This scripts renames all the MSs that are given on the command line and adds the number of the **station subband** of to the file-name. The station subband is the number that was given to specify the frequency at which the MS is being observed.
