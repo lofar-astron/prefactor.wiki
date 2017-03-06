@@ -18,4 +18,4 @@ A script to display the steps that are stored in a (generic-)pipeline statefile,
 
 ### `download_IONEX.py`  
 
-Script to download the IONEX files that are needed to process the given MSs. See also [[Download IONEX-files|documentation:-target#download-ionex-files]]
+Script to download the IONEX files that are needed to process the given MSs. See also: [[Download IONEX-files|documentation:-target#download-ionex-files]]
