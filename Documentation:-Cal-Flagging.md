@@ -17,7 +17,15 @@ for the X amplitudes and:
 
     gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:5 
 
-for the Y amplitudes. You'll get a plot like the one below on the left. You can use gnuplot to zoom in on the bad subbands, which will give you a plot like the one below on the right.
+for the Y amplitudes. You can do the same in Python with, e.g.,:
+
+    from astropy.io import ascii
+    import matplotlib.pyplot as plt
+    data = ascii.read("caldata_transfer_amplitude_array.txt")
+    plt.plot(data['col3'], data['col4'], '.')
+    plt.show()
+
+You'll get a plot like the one below on the left. You can zoom in on the bad subbands, which will give you a plot like the one below on the right.
 
 [[images/blex_gnuplot.png|width=340px]] [[images/blex_gnuplot-zoom.png|width=340px]]
 
