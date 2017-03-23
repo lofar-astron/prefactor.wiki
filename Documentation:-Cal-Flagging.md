@@ -17,7 +17,7 @@ for the X amplitudes and:
 
     gnuplot> plot 'caldata_transfer_amplitude_array.txt' using 3:5 
 
-for the Y amplitudes. You can do the same in Python with, e.g.,:
+for the Y amplitudes. You can do the same in Python with, e.g.:
 
     from astropy.io import ascii
     import matplotlib.pyplot as plt
