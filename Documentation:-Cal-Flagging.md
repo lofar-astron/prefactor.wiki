@@ -29,7 +29,9 @@ You'll get a plot like the one below on the left. You can zoom in on the bad sub
 
 [[images/blex_gnuplot.png|width=340px]] [[images/blex_gnuplot-zoom.png|width=340px]]
 
-In this case "subbands" 321 and 322 are bad, and because this observation was done in the "standard" way (i.e. with no missing subbands) these should also correspond to the subband numbers in the file-names.
+In this case "subbands" 321 and 322 are bad, and because this observation was done in the "standard" way (i.e. with no missing subbands) these should also correspond to the subband numbers in the file-names. 
+
+**Note:** in order to show only the data that does need to be manually flagged, the data shown this way is already somewhat smoothed. This may mean that you'll have to flag one more subband at both sides than it looks like on the plots.
 
 ### Flagging the Bad Subbands
 
@@ -49,7 +51,7 @@ Then you can re-run the parts of the pipline from the `ampl` step onwards, e.g. 
 
 ### Notes:
 - If you use an older version of prefactor that doesn't copy that file into the inspections directory, then look in the work-directory of the prefactor run. If its also not in there, then you have to re-run a more recent version of prefactor.
-- If you do not observe consecutive subbands or if you did not start processing at `SB000`, then the subband-numbers in the text-file are not the same numbers as the names of the measurement-sets. In that case some searching around is needed to find the bad subbands.
+- If you do not observe consecutive subbands or if you did not start processing at `SB000`, then the subband-numbers in the text-file are not the same numbers as the names of the measurement-sets. In that case some searching around is needed to find the bad subbands. With the latest versions of prefactor you can do "`using 6:4`" or "`using 6:5`" to have the frequency on the x-axis.
 - If you are using the `Pre-Facet-Cal.parset`, then the "not so simple way" of flagging only works of you make a copy of the `Pre-Facet-Calibrator.parset`, add the subbands to be flagged there, and reference this from the "master" parset.
 - Yes, the handling of the amplitudes is a bit of a mess. Help improving prefactor by cleaning that up.
 
