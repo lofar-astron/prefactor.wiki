@@ -11,8 +11,17 @@ This pipeline uses `Initial-Subtract.parset` file. As many as four different gro
 * `direction_indep_parmDBs` - name of the ParmDB subdirectory within each MS
 * `inspection_directory` - path to the directory where all the diagnostic plots will be saved
 
-The second group contains the imaging parameters and these are the ones that do not need to be adjusted - default values should work well. In the third group, machine-specific variables are set -- the values should work well on machines similar to single CEP3 nodes - and `error_tolerance` can be switched. The last group lists the paths to the executable scripts:
+The second group contains the imaging parameters and these are the ones that do not need to be adjusted - default values should work well. 
 
+In the third group, machine-specific variables are set -- the values should work well on machines similar to single CEP3 nodes.
+* `max_imagers_per_node` - number of imager (wsclean) processes to run in parallel on a node
+* `max_percent_mem_per_img` - percentage of all main memory that a wsclean process may allocate. This times `max_imagers_per_node` should be less than 100. This times `max_imagers_per_node` should be the number of cores on your computer(s), unless you run into memory problems.
+* `max_cpus_per_img` - number of threads per wsclean process. 
+* `max_dppp_per_node` - number of parallel dppp processes to use per step per node
+* `max_dppp_threads` - number of threads per process for NDPPP. This times ``max_dppp_per_node should be the number of cores on your computer(s), unless you run into memory problems.
+* `error_tolerance` - Keep this set to `False` unless you really know what you are doing.
+
+The last group lists the paths to the executable scripts:
 * `wsclean_executable`  - path to the wsclean executable
 * `do_magic_script ` - path to the "main" script that does most of calcualtions
 * `merge_skymodels_script ` - path to the script that merges several skymodels into one
