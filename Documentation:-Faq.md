@@ -90,7 +90,7 @@ There are a couple of bugs in the current release (at least up to LOFAR version 
 **You have a nice, fast multi-node cluster and want to run you pipelines in parallel across several nodes**
 
 First: the `clusterdesc` file has nothing to do with it.  
-Second: after having a look at the code for the job distribution in the pipeline framework I ( @AHorneffer ) decided that I didn't get paid enough to fix that and decided to only patch it together to work after some fashion.  
+Second: after having a look at the code for the job distribution in the pipeline framework I decided that I didn't get paid enough to fix that and decided to only patch it together to work after some fashion.  
 You need to set the `method` in the `[remote]` section of the [pipeline.cfg](http://www.astron.nl/citt/genericpipeline/#quick-start) that works on your system. Currently there are two methods supported by the genericpipeline (and thus prefactor):
 * `slurm_srun` Which uses the `srun` command run commands on the nodes of the job reservation. (It runs `srun hostname` to figure out which nodes are available and `srun -N 1 --cpu_bind=map_cpu:none -w <hostname> <command>` to run `command` on host `hostname`.)
 * `pbs_ssh` Which parses the `PBS_NODEFILE` to figure out which nodes it may use and uses `ssh` to start the jobs on the nodes.
