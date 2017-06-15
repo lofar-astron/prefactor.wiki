@@ -7,10 +7,11 @@
   - [Invalid value for ExecField executable](#invalid-value-for-execfield-executable)
   - [KeyError 'mapfile'](#keyerror-mapfile)
   - [Out of Memory](#out-of-memory)
-  - [Missing "h5imp_cal_losoto.h5"](#missing-h5imp_cal_losotoh5)
   - [Random Error with `{{ <variable_name> }}`](#random-error-with--variable_name-)
   - [Key <> double defined](#key--double-defined)
+  - [Running prefactor on multiple nodes](#running-prefactor-on-multiple-nodes)
   - [My pipeline crashes and I cannot find the problem here](#my-pipeline-crashes-and-i-cannot-find-the-problem-here)
+  - [Missing "h5imp_cal_losoto.h5"](#missing-h5imp_cal_losotoh5)
   - ["DEPRECATED" and log4cplus errors](#deprecated-and-log4cplus-errors)
 - **Not-so-frequently Asked Questions**
   - [BLAS Core affinity](#blas-core-affinity)
@@ -72,16 +73,6 @@ With the parameters `num_proc_per_node`, `num_proc_per_node_limit`, and `max_dpp
 If BBS needs an unreasonable about of memory, then check the averaging: too little averaging means that BBS needs to solve for many parameters and thus needs more memory.  
 And of course it is possible that one of the processes has a memory leak, and will eat up memory over time. In this case report that as an "issue" see: [Getting help with errors](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#getting-help-with-errors).
 
-#### Missing "h5imp_cal_losoto.h5"
-**Your pipeline run fails with an "''executable_args failed''" error and in the logfile you can find something like:**
-
-    "/usr/local/lofar/losoto/current/lib/python2.7/site-packages/losoto-1.0.0-py2.7.egg/losoto/h5parm.py",
-    line 40, in __init__
-        raise Exception('Missing file '+h5parmFile+'.')
-    Exception: Missing file ./h5imp_cal_losoto.h5.
-
-That was caused by a bug in an old version of the genericpipeline. Update the software, make sure you use the new version of the software when starting the pipeline, and check the pathes in ''pipeline.cfg'' that they use the new version!
-
 #### Random Error with `{{ <variable_name> }}`
 **Your pipeline run fails with a random error** and somewhere in the log the string `{{ <variable_name> }}` shows up.  
 E.g: `ERROR   genericpipeline: {{ msss_find_data_script }} is an invalid value for ExecField executable` or:
@@ -94,6 +85,16 @@ You probably removed the "!" from the lines where the variables are defined. The
 **You try to run** `Pre-Facet-Cal.parset` **and it fails with an error message like:** `add: Key ! avg_timestep double defined?`  
 
 There are a couple of bugs in the current release (at least up to LOFAR version 2.17.6) of the genericpipeline, that prevent the `Pre-Facet-Cal.parset` from working properly. See [LOFAR-issue 10003](https://support.astron.nl/lofar_issuetracker/issues/10003) or [prefactor issue #99](https://github.com/lofar-astron/prefactor/issues/99) for more information.
+
+#### Running prefactor on multiple nodes
+**You have a nice, fast multi-node cluster and want to run you pipelines in parallel across several nodes**
+
+First: the `clusterdesc` file has nothing to do with it.  
+Second: after having a look at the code for the job distribution in the pipeline framework I ( @AHorneffer ) decided that I didn't get paid enough to fix that and decided to only patch it together to work after some fashion.  
+You need to set the `method` in the `[remote]` section of the [pipeline.cfg](http://www.astron.nl/citt/genericpipeline/#quick-start) that works on your system. Currently there are two methods supported by the genericpipeline (and thus prefactor):
+* `slurm_srun` Which uses the `srun` command run commands on the nodes of the job reservation. (It runs `srun hostname` to figure out which nodes are available and `srun -N 1 --cpu_bind=map_cpu:none -w <hostname> <command>` to run `command` on host `hostname`.)
+* `pbs_ssh` Which parses the `PBS_NODEFILE` to figure out which nodes it may use and uses `ssh` to start the jobs on the nodes.
+* There is also a mode `ssh_generic` which takes the list of nodes from an environment variable and starts the jobs with `ssh`, but this mode hasn't made it into the release of the LOFAR software yet. 
 
 #### My pipeline crashes and I cannot find the problem here
 **Your problem is not listed here.**  
@@ -108,6 +109,16 @@ The log might contain errors about deprecation and log4cplus errors. These can b
 
 # Not-so-frequently Asked Questions #
 (Which still may be of interest to someone sometime.)
+
+#### Missing "h5imp_cal_losoto.h5"
+**Your pipeline run fails with an "''executable_args failed''" error and in the logfile you can find something like:**
+
+    "/usr/local/lofar/losoto/current/lib/python2.7/site-packages/losoto-1.0.0-py2.7.egg/losoto/h5parm.py",
+    line 40, in __init__
+        raise Exception('Missing file '+h5parmFile+'.')
+    Exception: Missing file ./h5imp_cal_losoto.h5.
+
+That was caused by a bug in an old version of the genericpipeline. Update the software, make sure you use the new version of the software when starting the pipeline, and check the pathes in ''pipeline.cfg'' that they use the new version!
 
 #### BLAS Core affinity
 **Your pipeline runs slow. All NDPPP-/BBS-/whatever- processes use only little CPU time and only one core of the node is busy.**  
