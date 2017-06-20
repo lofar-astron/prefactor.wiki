@@ -13,21 +13,21 @@ Some parameters depend on the observation to be processed and need to be modifie
 
 #### Here is the set of parsets which must be modified:
 
-     _# parameters you will need to adjust_
-     _! avg_timestep = 2 # averaging step in time. _
-     _#Usually this should be set so that the data gets averaged to 4 seconds time resolution._
-     _! avg_freqstep = 2 # averaging step in frequency. _
-     _#Usually this should be set so that the data gets averaged to 4 ch/SB frequency resolution._
-     _! cal_input_path = Your/Path/To/Calibrator_ DIR# path to a place where all calibrator measurement sets are stored_
-     _! cal_input_pattern = L*.MS # common pattern for the calibrator measurement sets_
-     _! calibrator_skymodel = Your/Path/To/Pre-Facet-Cal/skymodels/Your_Calibrator.skymodel _
-     _# path to the skymodel for the calibrator_
-     _! inspection_directory = /Your/Path/To/working_disk/Inspection_dir _
-     _# path to the directory where all the diagnostic plots will be saved_
-     _! cal_values_directory = /Your/Path/To/working_disk/Output_dir _
-     _# path to a directory where the pipeline will store calibration values_
-     _! flag_baselines = [CS013HBA*] # NDPPP-style pattern for baselines which should be flagged._
-     _! reference_station = CS001HBA0 # which station should be taken as a reference one for the phase plots?_
+     # parameters you will need to adjust
+     ! avg_timestep = 2 # averaging step in time. 
+     #Usually this should be set so that the data gets averaged to 4 seconds time resolution.
+     ! avg_freqstep = 2 # averaging step in frequency. 
+     #Usually this should be set so that the data gets averaged to 4 ch/SB frequency resolution.
+     ! cal_input_path = Your/Path/To/Calibrator_ DIR# path to a place where all calibrator measurement sets are stored
+     ! cal_input_pattern = L*.MS # common pattern for the calibrator measurement sets
+     ! calibrator_skymodel = Your/Path/To/Pre-Facet-Cal/skymodels/Your_Calibrator.skymodel 
+     # path to the skymodel for the calibrator
+     ! inspection_directory = /Your/Path/To/working_disk/Inspection_dir 
+     # path to the directory where all the diagnostic plots will be saved
+     ! cal_values_directory = /Your/Path/To/working_disk/Output_dir 
+     # path to a directory where the pipeline will store calibration values
+     ! flag_baselines = [CS013HBA*] # NDPPP-style pattern for baselines which should be flagged.
+     ! reference_station = CS001HBA0 # which station should be taken as a reference one for the phase plots?
 
 _Setting flag_baselines = [CS013HBA*] is needed in old data where a technical issue was present in that antenna._
 _New data should not have any problem, but it is always wise checking._
@@ -35,15 +35,27 @@ _The reference_station should be a station that actually took place in the obser
 _do anything strange. It is worth checking the plots and possibly change the reference station._
 
 
-#### Machine-dependent parameters you need to modify just once for all your processes:
-     _# number of processes to use per step per node_
-     _! num_proc_per_node        = 10_
-     _# number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)_
-     _! num_proc_per_node_limit  = 4_
-     _# number of threads per process for NDPPP_
-     _! max_dppp_threads         =  8_
+#### Machine-dependent parameters you need to figure out once for all your processes:
+     # number of processes to use per step per node
+     ! num_proc_per_node        = 10
+     # number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)
+     ! num_proc_per_node_limit  = 4
+     # number of threads per process for NDPPP
+     ! max_dppp_threads         =  8
+For the `Initial-Subtract` parsets you also have:
 
+     ! max_imagers_per_node      =  2
+     ! max_percent_mem_per_img   =  45
+     ! max_cpus_per_img          =  20
 
+**Notes:**
+- The `num_proc_per_node` parameter is the number of processes of "small" programs (with little memory usage and which are not multi-threaded) that are run in parallel on one node.
+- The `num_proc_per_node_limit` parameter is the number of processes of "big" programs (with large memory usage and/or multi-threaded programs) that are run in parallel on one node.
+- In addition to setting how many NDPPP processes (NDPPP is a "big" program) are run in parallel, you can set how many threads each NDPPP process may use with the `max_dppp_threads` parameter.
+- So both: `num_proc_per_node` and (`num_proc_per_node_limit` * `max_dppp_threads`) should be equal or smaller than the number of cores that you have on your processing computers.
+- Similar (`max_imagers_per_node` * `max_percent_mem_per_img`) should be less that 100% and (`max_imagers_per_node` * `max_cpus_per_img`) should be equal or smaller than the number of cores.
+- If you pipeline runs out of memory, then you can also lower these parameters to make the pipeline use less memory.
+- Most of the actual processing is now done in NDPPP, so the parameters that control its behaviour are the actual important ones. 
 
 #### Pathes to the scripts used by prefactor
 
