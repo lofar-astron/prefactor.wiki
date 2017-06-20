@@ -9,9 +9,9 @@ The spymodels for the direction-independent calibration can be anywhere.
 
 The pipeline parsets available in the prefactor directory (`Pre-Facet-Cal.parset`, `Pre-Facet-Calibrator.py`, `Pre-Facet-Target.py`, `Initial-Subtract.parset`) are templates of genericpipeline parsets, that need some small editing before they can be run. To avoid confusion you should make a copy of the parset that you want to run and give it a descriptive name.
 
-Some parameters depend on the observation to be processed and need to be modified for each new observation, others are more "machine-dependent" so they are the same for different observation. (See [["The prefactor Pipelines"|documentation:-pipelines]] for an overview of the pipeline parsets, and their respective pages for a more in depth description.
+Some parameters depend on the observation to be processed and need to be modified for each new observation, others are more "machine-dependent" so they are the same for different observations that are processed on the same machine(s). See [["The prefactor Pipelines"|documentation:-pipelines]] for an overview of the pipeline parsets, and their respective pages for a more in depth description.
 
-_**Here is the set of parsets which must be modified**:_
+#### Here is the set of parsets which must be modified:
 
      _# parameters you will need to adjust_
      _! avg_timestep = 2 # averaging step in time. _
@@ -34,8 +34,8 @@ _New data should not have any problem, but it is always wise checking._
 _The reference_station should be a station that actually took place in the observation, and didn't_
 _do anything strange. It is worth checking the plots and possibly change the reference station._
 
-_The following are the **machine-dependent parameters you need to modify just once for all your processes**:_
 
+#### Machine-dependent parameters you need to modify just once for all your processes:
      _# number of processes to use per step per node_
      _! num_proc_per_node        = 10_
      _# number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)_
@@ -43,11 +43,16 @@ _The following are the **machine-dependent parameters you need to modify just on
      _# number of threads per process for NDPPP_
      _! max_dppp_threads         =  8_
 
-_Furthermore, **the actual paths to your prefactor directory must be specified**._
 
-_All the other parameters in the script may be left unchanged!_
 
-_See the tutorial section for detailed parameters to be used to run prefactor on cep3 and in the Initial_subtract parset._
+#### Pathes to the scripts used by prefactor
+
+_The actual paths to your prefactor directory must be specified!_
+
+#### All the other parameters in the script may be left unchanged!
+
+_See the tutorial section for detailed parameters to be used to run prefactor on cep3 and in the Initial_subtract parset._  
+(To be done... I'm not using cep3, so I don't know what to put there. (AH))
 
 ### Running the pipeline
 
