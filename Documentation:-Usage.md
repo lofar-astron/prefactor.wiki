@@ -1,17 +1,17 @@
-### Set up the data
+## Set up the data
 
 To run the prefactor pipelines, the input data for the pipelines has to be available. All input measurement-sets for one pipeline run need to be in the same directory. As all calibrator data of an observation should be processed together that means that all measurement-sets of the calibrator observations need to be in one directory. If you want to process the target data in different jobs, then you can put them in different directories or you can use
 the `*_input_pattern` parameter so select part of the data from one directory.
 
 The spymodels for the direction-independent calibration can be anywhere. 
 
-### Edit the pipeline parsets
+## Edit the pipeline parsets
 
 The pipeline parsets available in the prefactor directory (`Pre-Facet-Cal.parset`, `Pre-Facet-Calibrator.py`, `Pre-Facet-Target.py`, `Initial-Subtract.parset`) are templates of genericpipeline parsets, that need some small editing before they can be run. To avoid confusion you should make a copy of the parset that you want to run and give it a descriptive name.
 
 Some parameters depend on the observation to be processed and need to be modified for each new observation, others are more "machine-dependent" so they are the same for different observations that are processed on the same machine(s). See [["The prefactor Pipelines"|documentation:-pipelines]] for an overview of the pipeline parsets, and their respective pages for a more in depth description.
 
-#### Here is the set of parsets which must be modified:
+### Here is the set of parsets which must be modified:
 
      # parameters you will need to adjust
      ! avg_timestep = 2 # averaging step in time. 
@@ -35,7 +35,7 @@ _The reference_station should be a station that actually took place in the obser
 _do anything strange. It is worth checking the plots and possibly change the reference station._
 
 
-#### Machine-dependent parameters you need to figure out once for all your processes:
+### Machine-dependent parameters you need to figure out once for all your processes:
      # number of processes to use per step per node
      ! num_proc_per_node        = 10
      # number of processes to use per step per node for tasks with high i/o (dppp or cp) or memory (eg calibration)
@@ -57,16 +57,16 @@ For the `Initial-Subtract` parsets you also have:
 - If you pipeline runs out of memory, then you can also lower these parameters to make the pipeline use less memory.
 - Most of the actual processing is now done in NDPPP, so the parameters that control its behaviour are the actual important ones. 
 
-#### Pathes to the scripts used by prefactor
+### Pathes to the scripts used by prefactor
 
 _The actual paths to your prefactor directory must be specified!_
 
-#### All the other parameters in the script may be left unchanged!
+### All the other parameters in the script may be left unchanged!
 
 _See the tutorial section for detailed parameters to be used to run prefactor on cep3 and in the Initial_subtract parset._  
 (To be done... I'm not using cep3, so I don't know what to put there. (AH))
 
-### Running the pipeline
+## Running the pipeline
 
 Once you have the data and the parsets ready, you can run the pipeline using the genericpipeline script, e.g.:
 
@@ -89,13 +89,13 @@ While running the pipeline writes a `statefile` in the `runtime_directory`, with
 
 The intermediate data files of the pipeline are written in the working_directory specified in the pipeline.cfg.
 
-### Stopping and re-starting the Pipeline
+## Stopping and re-starting the Pipeline
 
 You can stop a pipeline run anytime by terminating the genericpipeline process. (Typically by pressing <CRTL-C> in the terminal where you started it.) Sometimes some of the processes that the pipeline started don't get properly terminated, so if the genericpipeline process doesn't terminate you should look for its child processes and terminate them too. (If you stop and re-start pipelines a number of time then you should also check occasionally if there are orphaned children that are eating up resources on you computer.)
 
 As mentioned earlier, you can re-start the pipeline by running the same command with which you started it.
 
-### Pipeline crashes
+## Pipeline crashes
 
 It can happen that the pipeline stops with a message like this:
      
@@ -110,12 +110,12 @@ It is usually best to first check at the end of the file for what ended the pipe
 
 If you identify the problem and it does not affect the products that have been already produced, you can launch the pipeline again, after correcting the issue causing the process to stop.
 
-### Getting help with errors
+## Getting help with errors
 
 If you cannot find the problem of a pipeline crash, then make sure that you ran the pipeline with debug-output on (`-d` option, re-run the pipeline if necessary!), put the log-file somewhere where it is accessible for the supporters, and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues).  
 Do **not** send the logfile to one of the authors without being explicitly asked to!
 
-### Re-running parts of the pipeline
+## Re-running parts of the pipeline
 
 You can fully re-run a pipeline by deleting the runtime- and working-directories and re-start the pipeline.
 
