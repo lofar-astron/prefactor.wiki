@@ -1,23 +1,9 @@
 # Upcoming releases / ToDo List
 
-**Last updated on: 18.10.2016**
+### current master branch (changes since last release)
 
-### Version 2.0 
-
-- handling of non-continuous frequency coverage
-- correction of ionospheric Faraday rotation with [RMextract](https://github.com/maaijke/RMextract/tree/master/RMextract)
-- more diagnostic plots
-- applying solutions done with NDPPP
-- deep cleaning in initsubtract
-- phase solving for the target done in NDPPP [#60](https://github.com/lofar-astron/prefactor/issues/60 )
-- A-team prediction done in NDPPP [#57](https://github.com/lofar-astron/prefactor/issues/57)
-- baseline dependent averaging in initsubtract [#62](https://github.com/lofar-astron/prefactor/issues/62) 
-- automatic generation of TGSS skymodel
-- automatic selection of calibrator skymodel
-
-### current master branch
-
-Nothing new yet. Version 2.0 was just released.
+- DPPP is now used for all calibration (BBS is no longer used)
+- Losoto is now used for all solution processing (clock-TEC, bandpass, and XY-offsets) and plotting
 
 ### Version 3.0
 
@@ -33,6 +19,3 @@ Nothing new yet. Version 2.0 was just released.
 - Write script for automatic flagging on the calibrator and the in the pipeline rerunning of the calibrator after this flagging
 - Collect phase calibration solutions and fit to these and apply the fits in the target data (Reinout has script).
 - better handling of the A-team, (more selective clipping, dumb-smart demixing, or whatever) [#57](https://github.com/lofar-astron/prefactor/issues/57)
-
-### Items to be tested:
-- Check if clock-TEC separation is done better in LoSoTo than in the scripts.
