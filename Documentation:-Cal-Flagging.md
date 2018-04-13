@@ -41,18 +41,16 @@ There are two ways to remove the bad subbands from the amplitude solutions.
 
 **The not so simple way** is to tell the amplitude processing script to ignore the bad subbands. To do this you need to look in the pipeline parset for the line:
 
-    ampl.control.arguments        = [h5gvds,caldata_transfer,4,""]
+    ! bad_SB_list              =  ""  ## semicolumn-separated list of subbands to be mitigated, e.g., due to RFI
 
 and add the numbers as a semicolon-sperated list in the double-quotes, e.g.:
 
-    ampl.control.arguments        = [h5gvds,caldata_transfer,4,"321;322"]
+    ! bad_SB_list              =  "307;308;309;310;311;312;313;314;315"
 
-Then you can re-run the parts of the pipline from the `ampl` step onwards, e.g. by using the statefile manipulation tool as described in: [Re-running parts of the pipeline](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#re-running-parts-of-the-pipeline)
+Then you can re-run the parts of the pipline from the `prepare_losoto` step onwards, e.g. by using the statefile manipulation tool as described in: [Re-running parts of the pipeline](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#re-running-parts-of-the-pipeline)
 
 ### Notes:
-- If you use an older version of prefactor that doesn't copy that file into the inspections directory, then look in the work-directory of the prefactor run. If its also not in there, then you have to re-run a more recent version of prefactor.
 - If you do not observe consecutive subbands or if you did not start processing at `SB000`, then the subband-numbers in the text-file are not the same numbers as the names of the measurement-sets. In that case some searching around is needed to find the bad subbands. With the latest versions of prefactor you can do "`using 6:4`" or "`using 6:5`" to have the frequency on the x-axis.
-- If you are using the `Pre-Facet-Cal.parset`, then the "not so simple way" of flagging only works of you make a copy of the `Pre-Facet-Calibrator.parset`, add the subbands to be flagged there, and reference this from the "master" parset.
 - Yes, the handling of the amplitudes is a bit of a mess. Help improving prefactor by cleaning that up.
 
 ## Bad Phase Solutions
