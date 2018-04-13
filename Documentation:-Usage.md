@@ -47,7 +47,7 @@ While running the pipeline writes a `statefile` in the `runtime_directory`, with
 
 The intermediate data files of the pipeline are written in the working_directory specified in the pipeline.cfg.
 
-## Stopping and re-starting the Pipeline
+## Stopping and re-starting the pipeline
 
 You can stop a pipeline run anytime by terminating the genericpipeline process. (Typically by pressing <CRTL-C> in the terminal where you started it.) Sometimes some of the processes that the pipeline started don't get properly terminated, so if the genericpipeline process doesn't terminate you should look for its child processes and terminate them too. (If you stop and re-start pipelines a number of time then you should also check occasionally if there are orphaned children that are eating up resources on you computer.)
 
