@@ -6,7 +6,7 @@
 1. [[The prefactor Pipelines|documentation:-pipelines]]
     1. [[Checking the Diagnostic Plots of the Calibrator Pipeline|documentation:-cal-diagnostic-plots]]
     1. [[Flagging Bad Solutions|documentation:-cal-flagging]]
-    1. [[The Target Pipeline|documentation:-target]]
+    1. [[Processing the Target Data|documentation:-target]]
 1. [[Helper Scripts|documentation:-helpers]]
 1. [[Tutorial: running prefactor|documentation:-Tutorial]]
 1. [[Usage Notes|documentation:-notes]]
