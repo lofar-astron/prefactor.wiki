@@ -9,13 +9,11 @@
 ##### Pre-Facet-Calibrator.parset
 
 The pipeline parset to process the calibrator is called `Pre-Facet-Calibrator.parset`. This pipeline pre-processes and calibrates the calibrator data, and then uses the gain solution to do clock-TEC separation, compute average gain amplitudes etc. The result are averaged calibration values that can be applied to the target data of the observation.  
-It is explained in more detail in [[The Calibrator Pipeline|documentation:-calibrator]]. 
 
 ##### Pre-Facet-Target.parset
 
 The pipeline parset to apply the gains to the target data and do the direction independent calibration is called `Pre-Facet-Target.parset`. In addition to the gain solutions from the calibrator it also applies ionospheric RM corrections from RMextract to the target data. It does no demixing, but flags data where strong A-Team contributions are predicted. It finishes with the direction-independent phase calibration of the data on a skymodel that has to be supplied by the user.  
 In order to apply the RM corrections it needs access to so-called _IONEX-files_ with data about the ionospheric electron content. These files can be downloaded from within the pipeline, or on machines where that is not possible (like [JURECA](http://www.fz-juelich.de/ias/jsc/EN/Expertise/Supercomputers/JURECA/JURECA_node.html) at the FZ Juelich) you can download the _IONEX-files_ with the tool `download_IONEX.py` that comes with prefactor. More details in: [Download IONEX-files](https://github.com/lofar-astron/prefactor/wiki/documentation:-target#download-ionex-files)  
-It is explained in more detail in [[The Target Pipeline|documentation:-target]]
 
 ## Initial-Subtract
 
@@ -25,5 +23,3 @@ This pipeline currently exist in two versions:
 
 - `Initial-Subtract-Fast/IDG.parset` Which images each 2 MHz band separately
 - `Initial-Subtract-Deep.parset` Which uses WSClean to make a combined image of all data to get deeper images but which is less computationally efficient.
-
-The pipeline is explained in more detail in [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
