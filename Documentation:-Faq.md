@@ -110,16 +110,6 @@ The log might contain errors about deprecation and log4cplus errors. These can b
 # Not-so-frequently Asked Questions #
 (Which still may be of interest to someone sometime.)
 
-#### Missing "h5imp_cal_losoto.h5"
-**Your pipeline run fails with an "''executable_args failed''" error and in the logfile you can find something like:**
-
-    "/usr/local/lofar/losoto/current/lib/python2.7/site-packages/losoto-1.0.0-py2.7.egg/losoto/h5parm.py",
-    line 40, in __init__
-        raise Exception('Missing file '+h5parmFile+'.')
-    Exception: Missing file ./h5imp_cal_losoto.h5.
-
-That was caused by a bug in an old version of the genericpipeline. Update the software, make sure you use the new version of the software when starting the pipeline, and check the pathes in ''pipeline.cfg'' that they use the new version!
-
 #### BLAS Core affinity
 **Your pipeline runs slow. All NDPPP-/BBS-/whatever- processes use only little CPU time and only one core of the node is busy.**  
 On clusters like CEP-3 the OpenBLAS library is built with threading affinity. This means that by default the different processes all try to use the same core(s). The ''use LofIm'' and ''use Lofar'' scripts set an environment variable that disables this threading affinity, but if the ''pipeline.cfg'' file does not have the ''[remote]'' section included, then this environment variable is not forwarded to the processes that are started by the pipeline.  
