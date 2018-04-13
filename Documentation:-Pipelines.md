@@ -2,19 +2,9 @@
 
 **prefactor** contains pipeline parsets for the two tasks needed to prepare the data for facet-calibration:
 
-- **Pre-Facet-Cal** Processing the (amplitude-)calibrator, gain transfer to the target, and direction-independent calibration of the target. 
+- **Pre-Facet-Calibrator** Processing the (amplitude-)calibrator.
+- **Pre-Facet-Target** Gain transfer to the target and direction-independent calibration of the target. 
 - **Initial-Subtract** Imaging the full FoV (and 1st side-lobe), generating a sky-model, and subtracting it from the visibilities.
-
-It also contains some outdated and/or specialized parsets.
-
-## Pre-Facet-Cal
-
-Since version 2 this is split into two parsets: one for processing the calibrator data, and one for processing the target data. 
-
-##### Pre-Facet-Cal.parset
-
-For those that want to run both parts together there is a parset for a pipeline that calls both parts in turn. For normal users this is **deprecated** because it is recommended to inspect the results of the calibrator part of the pipeline - and possibly re-run this part if needed.  
-There are a couple of bugs in the latest release of the genericpipeline, that prevent this parset from working properly. See [LOFAR-issue 10003](https://support.astron.nl/lofar_issuetracker/issues/10003) for more information. (Or here: [#99](https://github.com/lofar-astron/prefactor/issues/99))
 
 ##### Pre-Facet-Calibrator.parset
 
@@ -29,26 +19,11 @@ It is explained in more detail in [[The Target Pipeline|documentation:-target]]
 
 ## Initial-Subtract
 
-The Initial-Subtract pipeline picks up where the Pre-Facet-Cal ends. The target data is imaged first with high resolution, the model from that is subtracted from the visibilities, and the resulting visibilities are imaged with lower resolution. The model from that is again subtracted from the visibilities, so that one ends with the residual visibilities and the merged skymodels for the full FoV. This data is then ready for processing with [[Factor|https://github.com/lofar-astron/factor]].  
+The Initial-Subtract pipeline picks up where the Pre-Facet-Target ends. The target data is imaged first with high resolution, the model from that is subtracted from the visibilities, and the resulting visibilities are imaged with lower resolution. The model from that is again subtracted from the visibilities, so that one ends with the residual visibilities and the merged skymodels for the full FoV. This data is then ready for processing with [[Factor|https://github.com/lofar-astron/factor]].  
 
 This pipeline currently exist in two versions:
 
-- `Initial-Subtract.parset` Which images each 2 MHz band separately
+- `Initial-Subtract-Fast/IDG.parset` Which images each 2 MHz band separately
 - `Initial-Subtract-Deep.parset` Which uses WSClean to make a combined image of all data to get deeper images but which is less computationally efficient.
 
-It is planned to make the latter more flexible so that both behaviours can be obtained just with different parameter settings.
-
 The pipeline is explained in more detail in [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
-
-## Deprecated Pipelines
-
-There are some experimental pipeline parsets in prefactor. Use them at your own risk!
-
-### Experimental Pipelines
-* Pre-Facet-Calibrator-RawSingle.parset : A version of a pre-facet calibrator pipeline to work on raw (non NDPPP'ed) data
-* Pre-Facet-Calibrator-RawCombine.parset : A version of a pre-facet calibrator pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step. (To reduce the number of files on systems where this is a problem, e.g. JURECA.)
-* Pre-Facet-Target-RawSingle.parset : A version of a pre-facet target pipeline to work on raw (non NDPPP'ed) data
-* Pre-Facet-Target-RawCombine.parset : A version of a pre-facet target pipeline to work on raw (non NDPPP'ed) data that does the subband concatenating in the first NDPPP step.
-* Simple-Selfcal.parset : As the name says, an experimental selfcal pipeline.
-
-
