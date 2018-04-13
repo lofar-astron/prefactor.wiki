@@ -2,7 +2,7 @@
 
 ## General
 
-Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/documentation:-calibrator) has finished and the calibration results are good, then target processing can be started. The target pipeline is organised in virtually the same manner as the calibrator one. 
+Once the [calibrator pipeline](https://github.com/lofar-astron/prefactor/wiki/Documentation:-Pipelines) has finished and the calibration results are good, then target processing can be started. The target pipeline is organised in virtually the same manner as the calibrator one. 
 
 Because the target data tends to be larger than the calibrator data it might be useful to process the data in
 several, separate pipeline runs. For interleaved data, each observation must be processed separately. For non-interleaved data one has to take care that all subbands that are to be concatenated in the same file(s) are processed in the same run. In both cases care has to be taken that the lowest-frequency MS in each run is the start of a group that should be concatenated. E.g. if in an interleaved observation in one scan "SB000" is missing, then process this together with another scan in which "SB000" is there.
@@ -31,4 +31,3 @@ bin/download_IONEX.py --server {ionex_server} --prefix {ionex_prefix} --destinat
 ```
 (Well on machines that don't allow dowload from the compute nodes the `ionex_server` should be set to the actual value when calling `download_IONEX.py` and to `None` in the parset.)  
 **Note:** `ionex_server` and `ionex_prefix` must be matching values defined by the organization that provides the **IONEX-files**.  
-
