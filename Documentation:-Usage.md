@@ -11,9 +11,10 @@ The pipeline parsets available in the prefactor directory (those files ending wi
 Some parameters depend on the observation to be processed and need to be modified for each new observation, others are more "machine-dependent" so they are the same for different observations that are processed on the same machine(s). See [["The prefactor Pipelines"|documentation:-pipelines]] for an overview of the pipeline parsets, and their respective pages for a more in depth description.
 
 **Notes:**
-_Setting flag_baselines = [CS013HBA*] is needed in old data where a technical issue was present in that antenna._
+
+- Setting `flag_baselines = [CS013HBA*]` is needed in old data where a technical issue was present in that antenna.
 _New data should not have any problem, but it is always wise checking._
-_The reference_station should be a station that actually took place in the observation, and didn't_
+_The `reference_station` should be a station that actually took place in the observation, and didn't_
 _do anything strange. It is worth checking the plots and possibly change the reference station._
 - The `num_proc_per_node` parameter is the number of processes of "small" programs (with little memory usage and which are not multi-threaded) that are run in parallel on one node.
 - The `num_proc_per_node_limit` parameter is the number of processes of "big" programs (with large memory usage and/or multi-threaded programs) that are run in parallel on one node.
