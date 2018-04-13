@@ -7,7 +7,6 @@
     1. [[Checking the Diagnostic Plots of the Calibrator Pipeline|documentation:-cal-diagnostic-plots]]
     1. [[Flagging Bad Solutions|documentation:-cal-flagging]]
     1. [[The Target Pipeline|documentation:-target]]
-    1. [[The Initial-Subtract Pipeline|documentation:-initsubtract]]
 1. [[Helper Scripts|documentation:-helpers]]
 1. [[Tutorial: running prefactor|documentation:-Tutorial]]
 1. [[Usage Notes|documentation:-notes]]
