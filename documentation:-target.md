@@ -1,4 +1,4 @@
-# Target Pipeline
+# Processing the Target Data
 
 ## General
 
