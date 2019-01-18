@@ -6,9 +6,9 @@
   - ["PipelineStep_*" missing](#pipelinestep_-missing)
   - [Invalid value for ExecField executable](#invalid-value-for-execfield-executable)
   - [KeyError 'mapfile'](#keyerror-mapfile)
+  - [IndexError: list index out of range](#indexError-list-index-out-of-range)
   - [Out of Memory](#out-of-memory)
   - [Random Error with `{{ <variable_name> }}`](#random-error-with--variable_name-)
-  - [Key <> double defined](#key--double-defined)
   - [Running prefactor on multiple nodes](#running-prefactor-on-multiple-nodes)
   - [My pipeline crashes and I cannot find the problem here](#my-pipeline-crashes-and-i-cannot-find-the-problem-here)
   - [Missing "h5imp_cal_losoto.h5"](#missing-h5imp_cal_losotoh5)
@@ -66,6 +66,17 @@ The given path points to a file that either doesn't exist or that does not have 
 That happens when one step didn't generate a mapfile. Usually that means that the pipeline was looking for its input data, but couldn't find any files that match. Please check your `*_input_path` and `*_input_pattern` in the parset file!  
 (Note: `ls -d *_input_path/*_input_pattern` should find your data. But the only special character allowed in the pattern is `"*"`! So not everything that works with `ls` will work with the pipeline, but if it doesn't work with `ls` then it also will not work with the pipeline.)
 
+#### IndexError: list index out of range
+**Your pipeline run fails as follows:**
+
+      File "/opt/lofar/lib/python2.7/site-packages/lofarpipe/cuisine/WSRTrecipe.py", line 132, in run
+        status = self.go()
+      File "/opt/lofar/lib/python2.7/site-packages/lofarpipe/recipes/master/executable_args.py", line 357, in go
+        arglist_copy[ind] = arglist_copy[ind].replace(name, value[i])
+    IndexError: list index out of range
+
+This happens when the lengths of the input mapfiles for the step do not match. Please check that they all have the same number of entries (single-entry mapfiles can be expanded using the expandMapfile plugin).
+
 #### Out of Memory
 **You pipeline runs out of memory, you either find error messages about that in the log-file, or you can see (with `top` or so) your machine running out of memory.**
 
@@ -80,11 +91,6 @@ E.g: `ERROR   genericpipeline: {{ msss_find_data_script }} is an invalid value f
     ERROR   genericpipeline.executable_args: Remote process python /homea/htb00/htb003/lofar_jureca_2-15/lib/python2.7/site-packages/lofarpipe/recipes/nodes/python_plugin.py ['{{ field_name }}', [...]
 
 You probably removed the "!" from the lines where the variables are defined. These are not remark tags, they are signs that tell the pipeline engine that this is a variable definition.
-
-#### Key <> double defined
-**You try to run** `Pre-Facet-Cal.parset` **and it fails with an error message like:** `add: Key ! avg_timestep double defined?`  
-
-There are a couple of bugs in the current release (at least up to LOFAR version 2.17.6) of the genericpipeline, that prevent the `Pre-Facet-Cal.parset` from working properly. See [LOFAR-issue 10003](https://support.astron.nl/lofar_issuetracker/issues/10003) or [prefactor issue #99](https://github.com/lofar-astron/prefactor/issues/99) for more information.
 
 #### Running prefactor on multiple nodes
 **You have a nice, fast multi-node cluster and want to run you pipelines in parallel across several nodes**
