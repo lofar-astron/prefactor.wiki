@@ -1,7 +1,7 @@
 # Installation and Setup
 
 **prefactor** is based on the [[genericpipeline|http://www.astron.nl/citt/genericpipeline/]].  
-It is a collection of parsets for the genericpipeline and the (Python-)scripts, plugins etc. that are needed to run them. It is recommended to become familiar with setting up and running a genericpipeline.
+It is a collection of parsets for the genericpipeline and the (Python-)scripts, plugins etc. that are needed to run them. It is recommended that you first become familiar with setting up and running a genericpipeline before running the prefactor pipelines.
 
 ## Software requirements (current master branch):
 
@@ -31,7 +31,7 @@ prefactor contains the following sub-directories:
 * **scripts** scripts that the pipeline calls to process data, generate plots, etc.
 * the main directory contains the different parsets for the genericpipeline, they are explained in detail in the full documentation (at http://www.astron.nl/citt/prefactor)
 
-## Set-Up
+## Setup
 
 **prefactor** consists of parsets for the genericpipeline, so most of the set-up is done with installing the LOFAR software. Most of the pathes that are not part of the general LOFAR software are set directly in the pipeline parsets.
 
