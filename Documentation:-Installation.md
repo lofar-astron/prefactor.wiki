@@ -3,12 +3,12 @@
 **prefactor** is based on the [[genericpipeline|http://www.astron.nl/citt/genericpipeline/]].  
 It is a collection of parsets for the genericpipeline and the (Python-)scripts, plugins etc. that are needed to run them. It is recommended to become familiar with setting up and running a genericpipeline.
 
-## Software requirements:
+## Software requirements (current master branch):
 
 * the full "offline" LOFAR software installation version >= 3.1
+* DP3 (see https://github.com/lofar-astron/DP3)
 * LoSoTo (version >=2.0;  see https://github.com/revoltek/losoto)
 * LSMTool (see https://github.com/darafferty/LSMTool)
-* Python-PP (see http://www.parallelpython.com/ or https://pypi.python.org/pypi/pp )
 * RMextract (see https://github.com/maaijke/RMextract)
 * Python matplotlib
 * WSClean (for Initial-Subtract, version >= 2.5 -- see https://sourceforge.net/projects/wsclean/)
@@ -25,11 +25,11 @@ It is also possible to download tar-files with the different release-versions fr
 
 #### Directory Structure
 prefactor contains the following sub-directories:
-* **bin** scripts for your convenience e.g. a state-file manipulation tool, a tool for the automatic download of IONEX files (if it cannot be done from within the pipeline)
-* **plugins** scripts for manipulating mapfiles (They may move to the general LOFAR software at some time.)
+* **bin** scripts for your convenience. At the moment, these consist only of a state-file manipulation tool for changing the state of a previously run pipeline
+* **plugins** scripts for manipulating mapfiles
 * **skymodels** skymodels that are used by the pipeline (e.g. for demixing or calibrating the calibrator)
-* **scripts** scripts that the pipeline calls to process data, e.g. do the clock- / TEC- fitting, generate plots etc.
-* the main directory contains the different parsets for the genericpipeline, they are explained in more detail on the the page about [[the pipelines|documentation:-pipelines]].
+* **scripts** scripts that the pipeline calls to process data, generate plots, etc.
+* the main directory contains the different parsets for the genericpipeline, they are explained in detail in the full documentation (at http://www.astron.nl/citt/prefactor)
 
 ## Set-Up
 
@@ -54,7 +54,6 @@ value as the `working_directory`
      `max_per_node = <NumCPUCores>`  
      If there is already another section [remote], then remove that.
 1. The pipeline framework contains a number of parallel processing schemes for working on multi-node clusters. Ask you local sysadmin for advice.
-
 
 
 
