@@ -2,7 +2,7 @@
 
 To run the prefactor pipelines, the input data for the pipelines has to be available. All input measurement-sets for one pipeline run need to be in the same directory. As all calibrator data of an observation should be processed together that means that all measurement-sets of the calibrator observations need to be in one directory. If you want to process the target data in different jobs, then you can put them in different directories or you can use the `*_input_pattern` parameter so select part of the data from one directory.
 
-The spymodels for the direction-independent calibration can be anywhere. 
+The sky models for the direction-independent calibration can be anywhere. 
 
 ## Edit the pipeline parsets
 
@@ -12,17 +12,17 @@ Some parameters depend on the observation to be processed and need to be modifie
 
 **Notes:**
 
-- Setting `flag_baselines = [CS013HBA*]` is needed in old data where a technical issue was present in that antenna.
-_New data should not have any problem, but it is always wise checking._
-_The `reference_station` should be a station that actually took place in the observation, and didn't_
-_do anything strange. It is worth checking the plots and possibly change the reference station._
+- Setting `flag_baselines = [CS013HBA*]` is needed for old data where a technical issue was present in that antenna.
+_New data should not have any problem, but it is always wise to check._
+_The `reference_station` should be a station that is present in the observation, and didn't_
+_do anything strange. It is worth checking the plots and possibly changing the reference station if problems are found._
 - The `num_proc_per_node` parameter is the number of processes of "small" programs (with little memory usage and which are not multi-threaded) that are run in parallel on one node.
 - The `num_proc_per_node_limit` parameter is the number of processes of "big" programs (with large memory usage and/or multi-threaded programs) that are run in parallel on one node.
-- In addition to setting how many NDPPP processes (NDPPP is a "big" program) are run in parallel, you can set how many threads each NDPPP process may use with the `max_dppp_threads` parameter.
+- In addition to setting how many DPPP processes (DPPP is a "big" program) are run in parallel, you can set how many threads each DPPP process may use with the `max_dppp_threads` parameter.
 - So both: `num_proc_per_node` and (`num_proc_per_node_limit` * `max_dppp_threads`) should be equal or smaller than the number of cores that you have on your processing computers.
 - Similar (`max_imagers_per_node` * `max_percent_mem_per_img`) should be less that 100% and (`max_imagers_per_node` * `max_cpus_per_img`) should be equal or smaller than the number of cores.
-- If you pipeline runs out of memory, then you can also lower these parameters to make the pipeline use less memory.
-- Most of the actual processing is now done in NDPPP, so the parameters that control its behaviour are the actual important ones. 
+- If your pipeline runs out of memory, then you can also lower these parameters to make the pipeline use less memory.
+- Most of the actual processing is now done in DPPP, so the parameters that control its behavior are the important ones. 
 
 ## Running the pipeline
 
@@ -30,7 +30,7 @@ Once you have the data and the parsets ready, you can run the pipeline using the
 
     genericpipeline.py -d -c pipeline.cfg My_prefactor_calibrator.parset
 
-(The `-d` option is recommended: it does make the log-files extremely large (many megabytes), but without it often the important information why a pipeline run fails is not included.)
+(The `-d` option is recommended: it does make the log-files extremely large (many megabytes), but without it often the important information as to why a pipeline run fails is not included.)
 
 While the pipeline runs, in the specified `runtime_directory` (see previous section) new files are generated in a directory named after the parset name (e.g if you are running `My_prefactor_calibrator.parset` a dir `My_prefactor_calibrator` will appear in your `runtime_directory`). 
 
@@ -75,9 +75,9 @@ Do **not** send the logfile to one of the authors without being explicitly asked
 
 ## Re-running parts of the pipeline
 
-You can fully re-run a pipeline by deleting the runtime- and working-directories and re-start the pipeline.
+You can fully re-run a pipeline by deleting the run-time and working directories and restarting the pipeline.
 
-To re-run parts of the pipeline that were (allegedly) already executed successfully, you need to modify the `statefile` of the pipeline. To do this there is a `statefile_manipulation.py` script as part of prefactor:
+To rerun parts of the pipeline that were (allegedly) already executed successfully, you need to modify the `statefile` of the pipeline. To do this there is a `statefile_manipulation.py` script as part of prefactor:
 
     python prefactor/bin/statefile_manipulation.py My_Workdir/My_calibrator_job/statefile
 
