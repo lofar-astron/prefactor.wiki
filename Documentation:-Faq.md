@@ -36,7 +36,7 @@ The reason for this is that you didn't implement it! Everybody can contribute to
     2016-02-04 13:33:56 ERROR   genericpipeline: No module named PipelineStep_createMapfile  
     2016-02-04 13:33:56 ERROR   genericpipeline: *******************************************  
 
-(The exact name of the missing module varies.) You are probably missing one of the entries in the `recipe_directories` setting in your `pipeline.cfg`, or one of those entries doesn't work. Make sure both entries point to the correct directories, and that the missing module can be found in the `plugins` subdirectory of one of those two entries. Check the [[Installation & Setup|documentation:-installation]] page for the description on how to set up the `pipeline.cfg`.
+(The exact name of the missing module varies.) You are probably missing one of the entries in the `recipe_directories` setting in your `pipeline.cfg`, or one of those entries doesn't work. Make sure both entries point to the correct directories, and that the missing module can be found in the `plugins` subdirectory of one of those two entries. Check the full documentation at http://www.astron.nl/citt/prefactor for a description of how to set up the `pipeline.cfg`.
 
 
 #### Invalid value for ExecField executable
@@ -81,7 +81,7 @@ This happens when the lengths of the input mapfiles for the step do not match. P
 
 With the parameters `num_proc_per_node`, `num_proc_per_node_limit`, and `max_dppp_threads` you can control how many processes are started in parallel and how many threads NDPPP may use. Those values affect how much memory per node the pipeline needs in total. I usually start a test run of the pipeline and check with `top` how much memory the processes need, then I can adjust the parameters accordingly.  
 If BBS needs an unreasonable about of memory, then check the averaging: too little averaging means that BBS needs to solve for many parameters and thus needs more memory.  
-And of course it is possible that one of the processes has a memory leak, and will eat up memory over time. In this case report that as an "issue" see: [Getting help with errors](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#getting-help-with-errors).
+And of course it is possible that one of the processes has a memory leak, and will eat up memory over time. In this case report that as an "issue" on the [github issue page](https://github.com/lofar-astron/prefactor/issues).
 
 #### Random Error with `{{ <variable_name> }}`
 **Your pipeline run fails with a random error** and somewhere in the log the string `{{ <variable_name> }}` shows up.  
@@ -103,7 +103,7 @@ You need to set the `method` in the `[remote]` section of the [pipeline.cfg](htt
 
 #### My pipeline crashes and I cannot find the problem here
 **Your problem is not listed here.**  
-Please have a look at the [usage notes](https://github.com/lofar-astron/prefactor/wiki/Documentation%3A-Usage#pipeline-crashes). If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github pages](https://github.com/lofar-astron/prefactor/issues). Please make sure that the pipeline was run with debug output switched on, and please don't e-mail logfiles to the authors: they tend to clog the inbox.
+If you cannot find the problem on your own, then put the log-file somewhere where it is accessible for the supporters and open a ticket on the [github issue page](https://github.com/lofar-astron/prefactor/issues). Please make sure that the pipeline was run with debug output switched on, and please don't e-mail logfiles to the authors: they tend to clog the inbox.
 
 #### "DEPRECATED" and log4cplus errors
 The log might contain errors about deprecation and log4cplus errors. These can be ignored. Examples of these errors:
