@@ -7,12 +7,9 @@ It includes:
   * clock-TEC separation with transfer of clock from the calibrator to the target
   * some flagging and averaging of amplitude solutions
   * grouping of subbands by actual frequency
-  * speed and disk usage improvements by optimized usage of NDPPP
-  * (optional) wide-band cleaning in Initial-Subtract 
+  * speed and disk usage improvements by optimized usage of DPPP
   * diagnostic plots
-  * documentation in the cookbook and on these wiki pages
-
-The documentation below is work in progress! It focuses on version 2 of prefactor, which is the latest release.
+  * documentation available at http://www.astron.nl/citt/prefactor and on these wiki pages
 
 **Feel free to help by adding to the documentation!**
 
