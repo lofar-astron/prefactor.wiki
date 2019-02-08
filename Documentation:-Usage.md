@@ -8,7 +8,7 @@ The sky models for the direction-independent calibration can be anywhere.
 
 The pipeline parsets available in the prefactor directory (those files ending with `.parset`) are templates of genericpipeline parsets and need some small editing before they can be run. To avoid confusion you should make a copy of the parset that you want to run and give it a descriptive name. All parameters that need to be changed are defined at the top of the parset with lines beginning with `!`. See the comments in the pipeline parsets and the notes below for some hints on setting these parameters.
 
-Some parameters depend on the observation to be processed and need to be modified for each new observation, others are more "machine-dependent" so they are the same for different observations that are processed on the same machine(s). See [["The prefactor Pipelines"|documentation:-pipelines]] for an overview of the pipeline parsets, and their respective pages for a more in depth description.
+Some parameters depend on the observation to be processed and need to be modified for each new observation, others are more "machine-dependent" so they are the same for different observations that are processed on the same machine(s). See the full documentation (at http://www.astron.nl/citt/prefactor) for a full description of the pipeline parsets.
 
 **Notes:**
 
